@@ -357,7 +357,7 @@ export function NewHome() {
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
                     {(
                       [
-                        { id: "pro", label: "Pro Install", note: `From $${PRICING.base}/sq ft · Film + installation` },
+                        { id: "pro", label: "Pro Install", note: `$${PRICING.base}/sq ft · Film + installation` },
                         { id: "diy", label: "DIY", note: "$30/sq ft · Film shipped to you" },
                       ] as const
                     ).map((t) => {

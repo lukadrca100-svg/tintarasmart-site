@@ -421,11 +421,6 @@ export function DemoForm() {
               </div>
             </div>
             <p className="mt-3 text-[0.7rem] leading-relaxed text-muted-dim">
-              {price.rate === PRICING.base
-                ? `Over 50 sq ft drops to ${usd.format(PRICING.over50)}/sq ft, over 100 sq ft to ${usd.format(PRICING.over100)}/sq ft. `
-                : price.rate === PRICING.over50
-                  ? `Over 100 sq ft drops to ${usd.format(PRICING.over100)}/sq ft. `
-                  : ""}
               Plus sales tax. Final price confirmed after we measure at your free demo.
             </p>
           </div>
