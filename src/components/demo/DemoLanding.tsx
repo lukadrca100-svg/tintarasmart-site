@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { business } from "@/lib/constants";
-import { FloatingSwitch } from "@/components/home/NewHome";
 
 const NAVY = "#0f2147";
 const BLUE = "#1d4ed8";
@@ -37,9 +36,6 @@ const included = [
 ];
 
 export function DemoLanding({ form }: { form: ReactNode }) {
-  const [frosted, setFrosted] = useState(true);
-  const toggle = () => setFrosted((f) => !f);
-
   return (
     <div style={{ fontFamily: "var(--font-inter), Inter, system-ui, sans-serif", color: NAVY, background: "#fff" }}>
       <header style={{ position: "sticky", top: 0, zIndex: 6, background: "#fff", borderBottom: "1px solid #e6ecf5" }}>
@@ -127,7 +123,7 @@ export function DemoLanding({ form }: { form: ReactNode }) {
         </section>
 
         {/* Booking form */}
-        <section id="book" style={{ padding: "0 24px 140px" }}>
+        <section id="book" style={{ padding: "0 24px 96px" }}>
           <div style={{ maxWidth: 820, margin: "0 auto", background: NAVY, borderRadius: 28, padding: "48px clamp(20px, 4vw, 48px)", display: "flex", flexDirection: "column", gap: 18 }}>
             <span style={{ ...kicker, color: "#93b4f5" }}>Book your free demo</span>
             <h2 style={{ ...heading, fontSize: "clamp(32px, 4vw, 52px)", color: "#fff" }}>Pick a time, we come to you.</h2>
@@ -139,7 +135,7 @@ export function DemoLanding({ form }: { form: ReactNode }) {
         </section>
       </main>
 
-      <footer style={{ background: NAVY, color: "#fff", padding: "48px 24px 140px" }}>
+      <footer style={{ background: NAVY, color: "#fff", padding: "48px 24px" }}>
         <div style={{ maxWidth: 1240, margin: "0 auto", display: "flex", flexWrap: "wrap", gap: 24, justifyContent: "space-between", alignItems: "center" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/logo-footer.png" alt={business.name} style={{ width: 150, height: "auto" }} />
@@ -151,7 +147,6 @@ export function DemoLanding({ form }: { form: ReactNode }) {
         </div>
       </footer>
 
-      <FloatingSwitch frosted={frosted} onToggle={toggle} />
     </div>
   );
 }
