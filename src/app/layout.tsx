@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
-import { Fraunces } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { business } from "@/lib/constants";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
@@ -20,9 +26,9 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://example.com"),
+  metadataBase: new URL("https://tintarasmart.com"),
   title: {
-    default: `${business.name} | Smart Privacy Film & Switchable Glass`,
+    default: `${business.name} | Smart Privacy Film Chicago & Suburbs`,
     template: `%s | ${business.name}`,
   },
   description: `${business.name} installs electrically switchable Smart Film (PDLC) on existing glass — instant privacy at the touch of a button for homes and businesses in ${business.serviceArea}.`,
@@ -32,6 +38,9 @@ export const metadata: Metadata = {
     "switchable privacy glass",
     "smart glass installation",
     "privacy film",
+    "smart film Chicago",
+    "privacy glass Chicago",
+    "bathroom privacy window",
   ],
   openGraph: {
     title: `${business.name} | Smart Privacy Film & Switchable Glass`,
@@ -45,7 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${fraunces.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {/* Meta Pixel Code */}
