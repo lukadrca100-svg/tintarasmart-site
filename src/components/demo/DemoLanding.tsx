@@ -2,6 +2,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { business } from "@/lib/constants";
+import InlineVideo from "./InlineVideo";
 
 const NAVY = "#0f2147";
 const BLUE = "#1d4ed8";
@@ -58,7 +59,7 @@ export function DemoLanding({ form }: { form: ReactNode }) {
           <video autoPlay muted loop playsInline poster="/media/hero-desktop.jpg" aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", filter: "blur(30px)", transform: "scale(1.2)", opacity: 0.55 }}>
             <source src="/media/hero-desktop.mp4" type="video/mp4" />
           </video>
-          <div style={{ position: "relative", maxWidth: 1240, margin: "0 auto", padding: "72px 24px", display: "flex", flexWrap: "wrap", gap: 48, alignItems: "center" }}>
+          <div style={{ position: "relative", maxWidth: 1240, margin: "0 auto", padding: "72px 16px", display: "flex", flexWrap: "wrap", gap: 48, alignItems: "center" }}>
             <div style={{ flex: "999 1 480px", minWidth: 0, display: "flex", flexDirection: "column", gap: 22, color: "#fff" }}>
               <span style={{ ...kicker, color: "#bcd0f7" }}>Free in-home demo · Chicago &amp; suburbs</span>
               <h1 style={{ ...heading, fontSize: "clamp(44px, 6vw, 84px)", lineHeight: 0.98 }}>
@@ -75,15 +76,15 @@ export function DemoLanding({ form }: { form: ReactNode }) {
               </div>
               <span style={{ fontSize: 14, color: "#c8d3e6" }}>5.0 on Google · No obligation · We come to you</span>
             </div>
-            <div style={{ flex: "1 1 340px", display: "flex", justifyContent: "center", gap: 14 }}>
+            <div style={{ flex: "1 1 540px", display: "flex", justifyContent: "center", gap: 14 }}>
               {[
                 { src: "/media/vsl-howto.mp4", poster: "/media/vsl-howto.jpg", label: "How it works with us" },
                 { src: "/media/vsl-landing.mp4", poster: "/media/vsl-landing.jpg", label: "What is smart film?" },
               ].map((v) => (
-                <div key={v.src} style={{ flex: "1 1 0", minWidth: 0, maxWidth: 300, display: "flex", flexDirection: "column", gap: 10 }}>
-                  <span style={{ fontSize: 14, fontWeight: 700, color: "#fff", textAlign: "center" }}>{v.label}</span>
+                <div key={v.src} style={{ flex: "1 1 0", minWidth: 0, maxWidth: 260, display: "flex", flexDirection: "column", gap: 10 }}>
+                  <span style={{ ...heading, fontSize: "clamp(17px, 2vw, 22px)", lineHeight: 1.1, color: "#fff", textAlign: "center" }}>{v.label}</span>
                   <div style={{ borderRadius: 22, overflow: "hidden", boxShadow: "0 24px 60px rgba(0,0,0,0.35)", background: "#000" }}>
-                    <video src={v.src} poster={v.poster} controls playsInline preload="metadata" style={{ display: "block", width: "100%", aspectRatio: "9 / 16", objectFit: "cover" }} />
+                    <InlineVideo src={v.src} poster={v.poster} />
                   </div>
                 </div>
               ))}
