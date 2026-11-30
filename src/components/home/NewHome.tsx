@@ -40,7 +40,7 @@ function useVideoProps() {
   };
 }
 
-function SwitchImage({
+export function SwitchImage({
   priv,
   clear,
   alt,
@@ -516,22 +516,28 @@ export function NewHome() {
         </div>
       </footer>
 
-      {/* Floating Private / Clear switch */}
-      <div style={{ position: "fixed", left: 0, right: 0, bottom: 22, zIndex: 10, display: "flex", justifyContent: "center", padding: "0 16px", pointerEvents: "none" }}>
-        <div style={{ pointerEvents: "auto", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 18, background: "rgba(12,26,58,0.72)", backdropFilter: "blur(18px) saturate(140%)", WebkitBackdropFilter: "blur(18px) saturate(140%)", border: "1px solid rgba(255,255,255,0.16)", borderRadius: 999, padding: "12px 26px", boxShadow: "0 18px 40px rgba(8,18,40,0.35)" }}>
-          <span style={{ fontSize: 11, letterSpacing: 4, textTransform: "uppercase", fontWeight: 600, color: frosted ? "#fff" : "rgba(255,255,255,0.4)", transition: "color 0.4s" }}>Private</span>
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label="Switch glass between private and clear"
-            aria-pressed={!frosted}
-            style={{ position: "relative", width: 66, height: 34, borderRadius: 999, border: "1px solid rgba(255,255,255,0.22)", cursor: "pointer", padding: 0, background: frosted ? "rgba(255,255,255,0.12)" : "#2f6bff", boxShadow: frosted ? "none" : "0 0 18px rgba(47,107,255,0.65)", transition: "background 0.45s, box-shadow 0.45s" }}
-          >
-            <span style={{ position: "absolute", top: 3, left: 3, width: 26, height: 26, borderRadius: "50%", background: "linear-gradient(145deg, #ffffff, #dfe6f2)", boxShadow: "0 2px 6px rgba(0,0,0,0.3)", transform: `translateX(${frosted ? 0 : 32}px)`, transition: "transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1)" }} />
-          </button>
-          <span style={{ fontSize: 11, letterSpacing: 4, textTransform: "uppercase", fontWeight: 600, color: frosted ? "rgba(255,255,255,0.4)" : "#fff", transition: "color 0.4s" }}>Clear</span>
-        </div>
-      </div>
+      <FloatingSwitch frosted={frosted} onToggle={toggle} />
     </div>
+  );
+}
+
+/** Floating Private / Clear switch at the bottom of the screen. */
+export function FloatingSwitch({ frosted, onToggle }: { frosted: boolean; onToggle: () => void }) {
+  return (
+  <div style={{ position: "fixed", left: 0, right: 0, bottom: 22, zIndex: 10, display: "flex", justifyContent: "center", padding: "0 16px", pointerEvents: "none" }}>
+    <div style={{ pointerEvents: "auto", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 18, background: "rgba(12,26,58,0.72)", backdropFilter: "blur(18px) saturate(140%)", WebkitBackdropFilter: "blur(18px) saturate(140%)", border: "1px solid rgba(255,255,255,0.16)", borderRadius: 999, padding: "12px 26px", boxShadow: "0 18px 40px rgba(8,18,40,0.35)" }}>
+      <span style={{ fontSize: 11, letterSpacing: 4, textTransform: "uppercase", fontWeight: 600, color: frosted ? "#fff" : "rgba(255,255,255,0.4)", transition: "color 0.4s" }}>Private</span>
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-label="Switch glass between private and clear"
+        aria-pressed={!frosted}
+        style={{ position: "relative", width: 66, height: 34, borderRadius: 999, border: "1px solid rgba(255,255,255,0.22)", cursor: "pointer", padding: 0, background: frosted ? "rgba(255,255,255,0.12)" : "#2f6bff", boxShadow: frosted ? "none" : "0 0 18px rgba(47,107,255,0.65)", transition: "background 0.45s, box-shadow 0.45s" }}
+      >
+        <span style={{ position: "absolute", top: 3, left: 3, width: 26, height: 26, borderRadius: "50%", background: "linear-gradient(145deg, #ffffff, #dfe6f2)", boxShadow: "0 2px 6px rgba(0,0,0,0.3)", transform: `translateX(${frosted ? 0 : 32}px)`, transition: "transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1)" }} />
+      </button>
+      <span style={{ fontSize: 11, letterSpacing: 4, textTransform: "uppercase", fontWeight: 600, color: frosted ? "rgba(255,255,255,0.4)" : "#fff", transition: "color 0.4s" }}>Clear</span>
+    </div>
+  </div>
   );
 }

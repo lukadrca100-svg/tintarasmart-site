@@ -145,3 +145,21 @@ section[id] {
   .v-mob { display: block; }
 }
 html { scroll-behavior: smooth; }
+
+/* Demo form sits on a navy card: swap the old gold palette for the blue one */
+.demo-form-dark {
+  --background: #0f2147;
+  --background-elevated: #13285a;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-hover: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.26);
+  --foreground: #ffffff;
+  --muted: #c8d3e6;
+  --muted-dim: #93a4c4;
+  --accent: #93b4f5;
+  --accent-strong: #bcd0f7;
+  --accent-deep: #1d4ed8;
+  --accent-contrast: #0f2147;
+  color: #ffffff;
+}
