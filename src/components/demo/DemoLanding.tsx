@@ -81,7 +81,7 @@ export function DemoLanding({ form }: { form: ReactNode }) {
             </div>
             <div style={{ flex: "1 1 300px", display: "flex", justifyContent: "center" }}>
               <div style={{ width: "100%", maxWidth: 340, borderRadius: 26, overflow: "hidden", boxShadow: "0 24px 60px rgba(0,0,0,0.35)", background: "#000" }}>
-                <video src="/media/vsl.mp4" poster="/media/vsl-poster.jpg" controls playsInline preload="metadata" style={{ display: "block", width: "100%", aspectRatio: "9 / 16", objectFit: "cover" }} />
+                <video src="/media/vsl-landing.mp4" poster="/media/vsl-landing.jpg" controls playsInline preload="metadata" style={{ display: "block", width: "100%", aspectRatio: "9 / 16", objectFit: "cover" }} />
               </div>
             </div>
           </div>
