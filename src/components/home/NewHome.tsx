@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { business } from "@/lib/constants";
-import { estimate, PRICING } from "@/lib/validate";
+import { estimate, isValidEmail, PRICING } from "@/lib/validate";
 
 const NAVY = "#0f2147";
 const BLUE = "#1d4ed8";
@@ -19,6 +19,14 @@ const heading: CSSProperties = {
 
 type Row = { id: number; w: string; h: string; q: string };
 type Tier = "pro" | "diy";
+
+/** Keeps only digits, max 10, and shows them as (312) 555-1234 while typing. */
+function formatUsPhone(raw: string) {
+  const d = raw.replace(/\D/g, "").slice(0, 10);
+  if (d.length <= 3) return d;
+  if (d.length <= 6) return `(${d.slice(0, 3)}) ${d.slice(3)}`;
+  return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
+}
 
 const money = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 
@@ -198,6 +206,17 @@ export function NewHome() {
 
   async function submit(e: FormEvent) {
     e.preventDefault();
+    const digits = form.phone.replace(/\D/g, "");
+    if (digits.length !== 10) {
+      setStatus("error");
+      setError("Please enter a 10-digit US phone number, for example (312) 555-1234.");
+      return;
+    }
+    if (!isValidEmail(form.email)) {
+      setStatus("error");
+      setError("Please enter a valid email, for example name@gmail.com.");
+      return;
+    }
     setStatus("sending");
     setError("");
     const fd = new FormData();
@@ -447,9 +466,15 @@ export function NewHome() {
                         <input
                           type={type}
                           autoComplete={auto}
-                          required={key === "name" || key === "phone"}
+                          required={key !== "city"}
                           value={form[key]}
-                          onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
+                          onChange={(e) => {
+                            const v = key === "phone" ? formatUsPhone(e.target.value) : e.target.value;
+                            setForm((f) => ({ ...f, [key]: v }));
+                          }}
+                          inputMode={key === "phone" ? "numeric" : undefined}
+                          maxLength={key === "phone" ? 14 : undefined}
+                          placeholder={key === "phone" ? "(312) 555-1234" : key === "email" ? "name@gmail.com" : undefined}
                           style={{ ...input, background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.25)", color: "#fff", caretColor: "#fff", fontSize: 15, padding: "0 12px" }}
                         />
                       </label>
