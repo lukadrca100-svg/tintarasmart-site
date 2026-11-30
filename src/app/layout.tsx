@@ -72,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               s.parentNode.insertBefore(t,s)}(window, document,'script',
               'https://connect.facebook.net/en_US/fbevents.js');
               fbq('init', '755235104351638');
+              fbq('init', '28754151277597469');
               fbq('track', 'PageView');
             `,
           }}
