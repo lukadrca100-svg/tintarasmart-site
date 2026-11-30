@@ -136,3 +136,12 @@ section[id] {
     scroll-behavior: auto !important;
   }
 }
+
+/* New home page: pick the hero video that fits the screen */
+.v-desk { display: block; }
+.v-mob { display: none; }
+@media (max-width: 760px) {
+  .v-desk { display: none; }
+  .v-mob { display: block; }
+}
+html { scroll-behavior: smooth; }
