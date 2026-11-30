@@ -75,10 +75,18 @@ export function DemoLanding({ form }: { form: ReactNode }) {
               </div>
               <span style={{ fontSize: 14, color: "#c8d3e6" }}>5.0 on Google · No obligation · We come to you</span>
             </div>
-            <div style={{ flex: "1 1 300px", display: "flex", justifyContent: "center" }}>
-              <div style={{ width: "100%", maxWidth: 340, borderRadius: 26, overflow: "hidden", boxShadow: "0 24px 60px rgba(0,0,0,0.35)", background: "#000" }}>
-                <video src="/media/vsl-landing.mp4" poster="/media/vsl-landing.jpg" controls playsInline preload="metadata" style={{ display: "block", width: "100%", aspectRatio: "9 / 16", objectFit: "cover" }} />
-              </div>
+            <div style={{ flex: "1 1 340px", display: "flex", justifyContent: "center", gap: 14 }}>
+              {[
+                { src: "/media/vsl-howto.mp4", poster: "/media/vsl-howto.jpg", label: "How it works with us" },
+                { src: "/media/vsl-landing.mp4", poster: "/media/vsl-landing.jpg", label: "What is smart film?" },
+              ].map((v) => (
+                <div key={v.src} style={{ flex: "1 1 0", minWidth: 0, maxWidth: 300, display: "flex", flexDirection: "column", gap: 10 }}>
+                  <span style={{ fontSize: 14, fontWeight: 700, color: "#fff", textAlign: "center" }}>{v.label}</span>
+                  <div style={{ borderRadius: 22, overflow: "hidden", boxShadow: "0 24px 60px rgba(0,0,0,0.35)", background: "#000" }}>
+                    <video src={v.src} poster={v.poster} controls playsInline preload="metadata" style={{ display: "block", width: "100%", aspectRatio: "9 / 16", objectFit: "cover" }} />
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
