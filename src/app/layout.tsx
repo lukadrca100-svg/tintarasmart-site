@@ -28,22 +28,23 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   metadataBase: new URL("https://tintarasmart.com"),
   title: {
-    default: `${business.name} | Smart Privacy Film Chicago & Suburbs`,
+    default: `Smart Film Installation Chicago | Switchable Privacy Glass | ${business.name}`,
     template: `%s | ${business.name}`,
   },
-  description: `${business.name} installs electrically switchable Smart Film (PDLC) on existing glass — instant privacy at the touch of a button for homes and businesses in ${business.serviceArea}.`,
+  description: `${business.name} installs electrically switchable Smart Film (PDLC) on existing glass — instant privacy at the touch of a button for homes and businesses in Chicago and the suburbs. Free in-home demo.`,
   keywords: [
     "smart film",
+    "smart film Chicago",
+    "smart film installation Chicago",
     "PDLC film",
     "switchable privacy glass",
     "smart glass installation",
     "privacy film",
-    "smart film Chicago",
     "privacy glass Chicago",
     "bathroom privacy window",
   ],
   openGraph: {
-    title: `${business.name} | Smart Privacy Film & Switchable Glass`,
+    title: `Smart Film Installation Chicago | ${business.name}`,
     description:
       "Instant privacy at the touch of a button. Professional Smart Film installation for residential and commercial glass.",
     type: "website",

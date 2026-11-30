@@ -31,6 +31,7 @@ export const nav = [
   { label: "Pricing", href: "#pricing" },
   { label: "Our Work", href: "#our-work" },
   { label: "FAQ", href: "#faq" },
+  { label: "Free Demo", href: "/demo" },
   { label: "Contact", href: "#contact" },
 ];
 
