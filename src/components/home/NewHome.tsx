@@ -324,7 +324,7 @@ export function NewHome() {
         </section>
 
         {/* Calculator */}
-        <section id="calculator" style={{ padding: "96px 24px", background: LIGHT }}>
+        <section id="calculator" style={{ padding: "96px 24px 120px", background: LIGHT }}>
           <div style={{ maxWidth: 1240, margin: "0 auto", display: "flex", flexDirection: "column", gap: 32 }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <span style={{ fontSize: 14, letterSpacing: 3, textTransform: "uppercase", color: BLUE, fontWeight: 600 }}>Price calculator</span>
@@ -466,16 +466,6 @@ export function NewHome() {
           </div>
         </section>
 
-        {/* Banner */}
-        <section style={{ padding: "96px 24px" }}>
-          <div style={{ maxWidth: 1240, margin: "0 auto", background: BLUE, color: "#fff", borderRadius: 28, padding: "56px 40px", display: "flex", flexWrap: "wrap", gap: 24, alignItems: "center", justifyContent: "space-between" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: 8, maxWidth: 640 }}>
-              <h2 style={{ ...heading, fontSize: "clamp(28px, 3.4vw, 44px)", letterSpacing: "-0.05em" }}>The future of window privacy in Chicago.</h2>
-              <span style={{ fontSize: 17, color: "#dbe6ff" }}>Free measurement. Installed by our own team.</span>
-            </div>
-            <a href={business.phoneHref} style={{ ...btnBlue, background: "#fff", color: NAVY }}>Schedule now</a>
-          </div>
-        </section>
       </main>
 
       <footer style={{ background: NAVY, color: "#fff", padding: "64px 24px 140px" }}>
