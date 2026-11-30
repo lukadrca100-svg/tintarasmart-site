@@ -103,6 +103,7 @@ export function DemoForm() {
   const [propertyType, setPropertyType] = useState<"residential" | "commercial">("residential");
   const [glass, setGlass] = useState<string[]>([]);
   const [bestTime, setBestTime] = useState("");
+  const [notes, setNotes] = useState("");
   const [rows, setRows] = useState<WindowRow[]>([emptyRow()]);
   const [zones, setZones] = useState(1);
   const [photos, setPhotos] = useState<{ file: File; url: string }[]>([]);
@@ -162,6 +163,7 @@ export function DemoForm() {
       formData.append("propertyType", propertyType);
       formData.append("glass", glass.join(", "));
       formData.append("bestTime", bestTime);
+      formData.append("message", notes);
       formData.append("zones", String(zoneCount));
       formData.append(
         "windows",
@@ -478,6 +480,18 @@ export function DemoForm() {
             </Chip>
           ))}
         </div>
+      </div>
+
+      <div className="mt-6">
+        <Label htmlFor="demo-notes">Questions or notes (optional)</Label>
+        <textarea
+          id="demo-notes"
+          rows={3}
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          className={clsx(fieldClasses, "border-border-strong resize-y")}
+          placeholder="Anything you want us to know or ask before the demo"
+        />
       </div>
 
       <Button type="submit" variant="primary" className="mt-7 w-full" icon>
