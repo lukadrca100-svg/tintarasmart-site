@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { business } from "@/lib/constants";
-import { FloatingSwitch, SwitchImage } from "@/components/home/NewHome";
+import { FloatingSwitch } from "@/components/home/NewHome";
 
 const NAVY = "#0f2147";
 const BLUE = "#1d4ed8";
@@ -35,26 +35,6 @@ const included = [
   "Free cleaning kit with every install",
   "Install about 2 weeks after you approve",
 ];
-
-function Split({ n, title, text, media, flip, bg }: { n: string; title: string; text: string; media: ReactNode; flip?: boolean; bg: string }) {
-  const copy = (
-    <div style={{ flex: "1 1 520px", display: "flex", alignItems: "center", padding: "72px clamp(24px, 6vw, 96px)" }}>
-      <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 560 }}>
-        <span style={{ ...kicker, letterSpacing: 3 }}>{n}</span>
-        <h2 style={{ ...heading, fontSize: "clamp(36px, 4.4vw, 60px)" }}>{title}</h2>
-        <p style={{ margin: 0, fontSize: 18, lineHeight: 1.6, color: MUTED }}>{text}</p>
-        <div>
-          <a href="#book" style={btnBlue}>Book my free demo</a>
-        </div>
-      </div>
-    </div>
-  );
-  return (
-    <div style={{ display: "flex", flexWrap: flip ? "wrap-reverse" : "wrap", background: bg }}>
-      {flip ? <>{media}{copy}</> : <>{copy}{media}</>}
-    </div>
-  );
-}
 
 export function DemoLanding({ form }: { form: ReactNode }) {
   const [frosted, setFrosted] = useState(true);
@@ -125,23 +105,6 @@ export function DemoLanding({ form }: { form: ReactNode }) {
             </div>
           </div>
         </section>
-
-        {/* Homes and businesses */}
-        <Split
-          n="FOR HOMES"
-          title="Bathrooms, bedrooms and glass doors."
-          text="Daylight without the neighbors looking in. No blinds or curtains to block the light or collect dust."
-          bg="#fff"
-          media={<SwitchImage priv="/media/bathroom-frosted.jpg" clear="/media/bathroom-clear.jpg" alt="Primary bathroom with smart film" frosted={frosted} onToggle={toggle} />}
-        />
-        <Split
-          n="FOR BUSINESSES"
-          title="Conference rooms, clinics and glass offices."
-          text="Open and bright by default, private when the door closes. Patient privacy for dental offices, med spas and clinics."
-          bg={LIGHT}
-          flip
-          media={<SwitchImage priv="/media/great-room-frosted.jpg" clear="/media/great-room-clear.jpg" alt="Large glass wall with smart film" frosted={frosted} onToggle={toggle} />}
-        />
 
         {/* What's included */}
         <section style={{ padding: "96px 24px" }}>
