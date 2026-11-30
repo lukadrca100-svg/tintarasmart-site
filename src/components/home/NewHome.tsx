@@ -518,7 +518,7 @@ export function NewHome() {
 
       {/* Floating Private / Clear switch */}
       <div style={{ position: "fixed", left: 0, right: 0, bottom: 22, zIndex: 10, display: "flex", justifyContent: "center", padding: "0 16px", pointerEvents: "none" }}>
-        <div style={{ pointerEvents: "auto", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 18, background: "rgba(12,26,58,0.72)", backdropFilter: "blur(18px) saturate(140%)", WebkitBackdropFilter: "blur(18px) saturate(140%)", border: "1px solid rgba(255,255,255,0.16)", borderRadius: 999, padding: "8px 8px 8px 26px", boxShadow: "0 18px 40px rgba(8,18,40,0.35)" }}>
+        <div style={{ pointerEvents: "auto", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 18, background: "rgba(12,26,58,0.72)", backdropFilter: "blur(18px) saturate(140%)", WebkitBackdropFilter: "blur(18px) saturate(140%)", border: "1px solid rgba(255,255,255,0.16)", borderRadius: 999, padding: "12px 26px", boxShadow: "0 18px 40px rgba(8,18,40,0.35)" }}>
           <span style={{ fontSize: 11, letterSpacing: 4, textTransform: "uppercase", fontWeight: 600, color: frosted ? "#fff" : "rgba(255,255,255,0.4)", transition: "color 0.4s" }}>Private</span>
           <button
             type="button"
@@ -530,10 +530,6 @@ export function NewHome() {
             <span style={{ position: "absolute", top: 3, left: 3, width: 26, height: 26, borderRadius: "50%", background: "linear-gradient(145deg, #ffffff, #dfe6f2)", boxShadow: "0 2px 6px rgba(0,0,0,0.3)", transform: `translateX(${frosted ? 0 : 32}px)`, transition: "transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1)" }} />
           </button>
           <span style={{ fontSize: 11, letterSpacing: 4, textTransform: "uppercase", fontWeight: 600, color: frosted ? "rgba(255,255,255,0.4)" : "#fff", transition: "color 0.4s" }}>Clear</span>
-          <span aria-hidden="true" style={{ width: 1, height: 26, background: "rgba(255,255,255,0.18)" }} />
-          <a href="#calculator" style={{ background: "#fff", color: "#0c1a3a", textDecoration: "none", fontWeight: 600, fontSize: 14, padding: "13px 22px", borderRadius: 999 }}>
-            Get my price →
-          </a>
         </div>
       </div>
     </div>
