@@ -450,7 +450,7 @@ export function NewHome() {
                           required={key === "name" || key === "phone"}
                           value={form[key]}
                           onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
-                          style={{ ...input, border: "none", fontSize: 15, padding: "0 12px" }}
+                          style={{ ...input, background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.25)", color: "#fff", caretColor: "#fff", fontSize: 15, padding: "0 12px" }}
                         />
                       </label>
                     ))}
