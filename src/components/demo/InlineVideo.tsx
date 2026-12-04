@@ -1,19 +1,41 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Video that always plays inside the page: no fullscreen, no picture-in-picture.
  * Tap to play or pause. Playing one video pauses any other on the page.
+ * With autoPlay it starts muted as soon as the page opens (browsers block autoplay with sound)
+ * and shows a "Tap for sound" button that restarts it from the beginning with sound.
  */
-export default function InlineVideo({ src, poster }: { src: string; poster: string }) {
+export default function InlineVideo({ src, poster, autoPlay = false }: { src: string; poster: string; autoPlay?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [muted, setMuted] = useState(autoPlay);
+
+  // React does not always render the muted attribute, which iOS needs for autoplay, so set it here.
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || !autoPlay) return;
+    v.muted = true;
+    void v.play().catch(() => {});
+  }, [autoPlay]);
 
   const toggle = () => {
     const v = ref.current;
     if (!v) return;
+    if (muted) {
+      document.querySelectorAll("video").forEach((o) => {
+        if (o !== v) o.pause();
+      });
+      v.currentTime = 0;
+      v.muted = false;
+      v.loop = false;
+      setMuted(false);
+      void v.play();
+      return;
+    }
     if (v.paused) {
       document.querySelectorAll("video").forEach((o) => {
         if (o !== v) o.pause();
@@ -35,7 +57,10 @@ export default function InlineVideo({ src, poster }: { src: string; poster: stri
         src={src}
         poster={poster}
         playsInline
-        preload="metadata"
+        autoPlay={autoPlay}
+        muted={muted}
+        loop={autoPlay && muted}
+        preload={autoPlay ? "auto" : "metadata"}
         disablePictureInPicture
         controlsList="nofullscreen nodownload noremoteplayback noplaybackrate"
         onPlay={() => setPlaying(true)}
@@ -48,7 +73,14 @@ export default function InlineVideo({ src, poster }: { src: string; poster: stri
         onContextMenu={(e) => e.preventDefault()}
         style={{ display: "block", width: "100%", aspectRatio: "9 / 16", objectFit: "cover", pointerEvents: "none" }}
       />
-      {!playing && (
+      {muted && (
+        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ background: "#0f2147", color: "#fff", border: "2px solid #fff", borderRadius: 999, padding: "12px 22px", fontWeight: 700, fontSize: 16, boxShadow: "0 8px 24px rgba(0,0,0,0.35)", whiteSpace: "nowrap" }}>
+            🔊 Tap for sound
+          </div>
+        </div>
+      )}
+      {!muted && !playing && (
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.15)" }}>
           <div style={{ width: 64, height: 64, borderRadius: "50%", background: "rgba(255,255,255,0.92)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 8px 24px rgba(0,0,0,0.3)" }}>
             <div style={{ width: 0, height: 0, borderTop: "12px solid transparent", borderBottom: "12px solid transparent", borderLeft: "20px solid #0f2147", marginLeft: 5 }} />

@@ -78,13 +78,13 @@ export function DemoLanding({ form }: { form: ReactNode }) {
             </div>
             <div style={{ flex: "1 1 540px", display: "flex", justifyContent: "center", gap: 14 }}>
               {[
-                { src: "/media/vsl-howto.mp4", poster: "/media/vsl-howto.jpg", label: "How it works with us" },
-                { src: "/media/vsl-landing.mp4", poster: "/media/vsl-landing.jpg", label: "What is smart film?" },
+                { src: "/media/vsl-howto.mp4", poster: "/media/vsl-howto.jpg", label: "How it works with us", autoPlay: true },
+                { src: "/media/vsl-landing.mp4", poster: "/media/vsl-landing.jpg", label: "What is smart film?", autoPlay: false },
               ].map((v) => (
                 <div key={v.src} style={{ flex: "1 1 0", minWidth: 0, maxWidth: 260, display: "flex", flexDirection: "column", gap: 10 }}>
                   <span style={{ ...heading, fontSize: "clamp(17px, 2vw, 22px)", lineHeight: 1.1, color: "#fff", textAlign: "center" }}>{v.label}</span>
                   <div style={{ borderRadius: 22, overflow: "hidden", boxShadow: "0 24px 60px rgba(0,0,0,0.35)", background: "#000" }}>
-                    <InlineVideo src={v.src} poster={v.poster} />
+                    <InlineVideo src={v.src} poster={v.poster} autoPlay={v.autoPlay} />
                   </div>
                 </div>
               ))}
