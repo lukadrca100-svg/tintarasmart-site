@@ -32,6 +32,9 @@ export async function POST(request: Request) {
   const phone = formatPhone(phoneDigits);
   const propertyType = get("propertyType");
   const windowsText = formatWindows(get("windows"), Number(get("zones")) || 1);
+  if (isDemo && !windowsText) {
+    return NextResponse.json({ error: "Please enter your window measurements." }, { status: 400 });
+  }
   const attachments = await collectPhotos(formData);
 
   const lines = [

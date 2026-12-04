@@ -107,7 +107,8 @@ export function DemoForm() {
   const [rows, setRows] = useState<WindowRow[]>([emptyRow()]);
   const [zones, setZones] = useState(1);
   const [photos, setPhotos] = useState<{ file: File; url: string }[]>([]);
-  const [errors, setErrors] = useState<{ name?: string; city?: string; phone?: string; email?: string }>({});
+  const [errors, setErrors] = useState<{ name?: string; city?: string; phone?: string; email?: string; windows?: string }>({});
+  const [showSummary, setShowSummary] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
 
   useEffect(() => () => photos.forEach((p) => URL.revokeObjectURL(p.url)), [photos]);
@@ -145,8 +146,17 @@ export function DemoForm() {
     if (!city.trim()) next.city = "Please enter your city.";
     if (!normalizePhone(phone)) next.phone = "Enter a 10-digit phone number, like (708) 555-1234.";
     if (!isValidEmail(email)) next.email = "Enter a valid email, like jane@gmail.com.";
+    const halfFilled = rows.some((r) => (r.width > 0) !== (r.height > 0));
+    if (filledRows.length === 0) next.windows = "Enter the width and height of at least one window.";
+    else if (halfFilled) next.windows = "Each window needs both a width and a height.";
     setErrors(next);
-    return Object.keys(next).length === 0;
+    const ok = Object.keys(next).length === 0;
+    setShowSummary(!ok);
+    if (!ok) {
+      const firstId = next.name ? "demo-name" : next.phone ? "demo-phone" : next.city ? "demo-city" : next.email ? "demo-email" : "demo-windows";
+      document.getElementById(firstId)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    return ok;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -317,7 +327,7 @@ export function DemoForm() {
           Measure just the glass, in inches, and see your price instantly. We confirm exact sizes at the demo.
         </p>
 
-        <div className="mt-4 space-y-3">
+        <div id="demo-windows" className="mt-4 space-y-3">
           {rows.map((row, i) => (
             <div key={i} className="grid grid-cols-[1fr_auto] gap-2 sm:grid-cols-[1.4fr_0.7fr_0.7fr_0.5fr_auto]">
               <input
@@ -342,12 +352,16 @@ export function DemoForm() {
                     inputMode="decimal"
                     min={key === "qty" ? 1 : 0}
                     value={row[key] || ""}
-                    onChange={(e) => updateRow(i, { [key]: Math.max(0, Number(e.target.value) || 0) })}
+                    onChange={(e) => {
+                      updateRow(i, { [key]: Math.max(0, Number(e.target.value) || 0) });
+                      if (errors.windows) setErrors((p) => ({ ...p, windows: undefined }));
+                    }}
                     onWheel={(e) => e.currentTarget.blur()}
                     placeholder={ph}
                     className={clsx(
                       fieldClasses,
-                      "border-border-strong px-3 text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                      errors.windows && key !== "qty" && !row[key] ? "border-red-400" : "border-border-strong",
+                      "px-3 text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                     )}
                   />
                 ))}
@@ -371,6 +385,7 @@ export function DemoForm() {
         >
           <Plus size={15} /> Add another window
         </button>
+        <FieldError>{errors.windows}</FieldError>
 
         {totalPanels > 0 && (
           <div className="mt-5 border-t border-border pt-4">
@@ -494,7 +509,13 @@ export function DemoForm() {
         />
       </div>
 
-      <Button type="submit" variant="primary" className="mt-7 w-full" icon>
+      {showSummary && Object.values(errors).some(Boolean) && (
+        <p role="alert" className="mt-7 rounded-[3px] border border-red-400 bg-red-500/10 px-4 py-3 text-center text-sm text-red-400">
+          Can&apos;t send yet. Please fill in the fields marked in red above, including your window measurements.
+        </p>
+      )}
+
+      <Button type="submit" variant="primary" className={clsx(showSummary && Object.values(errors).some(Boolean) ? "mt-3" : "mt-7", "w-full")} icon>
         {status === "submitting" ? "Sending..." : price ? "Lock In My Price" : "Book My Free Demo"}
       </Button>
 
