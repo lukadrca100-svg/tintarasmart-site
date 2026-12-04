@@ -14,12 +14,37 @@ export default function InlineVideo({ src, poster, autoPlay = false }: { src: st
   const [progress, setProgress] = useState(0);
   const [muted, setMuted] = useState(autoPlay);
 
-  // React does not always render the muted attribute, which iOS needs for autoplay, so set it here.
+  // Try to start with sound. Browsers only allow that if the visitor already interacted with the site,
+  // so if it is blocked, start muted and turn the sound on at the visitor's first tap, click or key press.
   useEffect(() => {
     const v = ref.current;
     if (!v || !autoPlay) return;
-    v.muted = true;
-    void v.play().catch(() => {});
+    let done = false;
+    const unmute = () => {
+      if (done) return;
+      done = true;
+      v.currentTime = 0;
+      v.muted = false;
+      v.loop = false;
+      setMuted(false);
+      void v.play().catch(() => {});
+      remove();
+    };
+    const events = ["pointerdown", "touchstart", "keydown"] as const;
+    const remove = () => events.forEach((e) => document.removeEventListener(e, unmute));
+    v.muted = false;
+    v.play()
+      .then(() => {
+        done = true;
+        v.loop = false;
+        setMuted(false);
+      })
+      .catch(() => {
+        v.muted = true;
+        void v.play().catch(() => {});
+        events.forEach((e) => document.addEventListener(e, unmute, { once: true }));
+      });
+    return remove;
   }, [autoPlay]);
 
   const toggle = () => {
@@ -57,7 +82,6 @@ export default function InlineVideo({ src, poster, autoPlay = false }: { src: st
         src={src}
         poster={poster}
         playsInline
-        autoPlay={autoPlay}
         muted={muted}
         loop={autoPlay && muted}
         preload={autoPlay ? "auto" : "metadata"}
