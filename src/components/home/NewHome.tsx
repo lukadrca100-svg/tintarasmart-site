@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { business } from "@/lib/constants";
+import { DemoForm } from "@/components/demo/DemoForm";
 import { estimate, isValidEmail, PRICING } from "@/lib/validate";
 
 const NAVY = "#0f2147";
@@ -115,7 +116,7 @@ function Panel({
         <p style={{ margin: 0, fontSize: 18, lineHeight: 1.6, color: MUTED }}>{text}</p>
         <div>
           <a href="#calculator" style={btnBlue}>
-            Get my price
+            Book a free call
           </a>
         </div>
       </div>
@@ -289,7 +290,7 @@ export function NewHome() {
           </a>
           <nav style={{ display: "flex", flexWrap: "wrap", gap: 20, alignItems: "center", fontSize: 15, fontWeight: 500 }}>
             <a href="#what" style={{ color: NAVY, textDecoration: "none" }}>Smart film</a>
-            <a href="#calculator" style={{ color: NAVY, textDecoration: "none" }}>Price calculator</a>
+            <a href="#calculator" style={{ color: NAVY, textDecoration: "none" }}>Get a price</a>
             <a href={business.phoneHref} style={{ ...btnBlue, padding: "11px 18px" }}>Schedule now</a>
           </nav>
         </div>
@@ -310,7 +311,7 @@ export function NewHome() {
               Privacy at the touch of a button, on the glass you already have.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-              <a href="#calculator" style={{ ...btnBlue, background: "#fff", color: NAVY }}>Get my price</a>
+              <a href="#calculator" style={{ ...btnBlue, background: "#fff", color: NAVY }}>Book a free call</a>
               <a href="#what" style={{ border: "1px solid #bcd0f7", color: "#fff", textDecoration: "none", fontWeight: 600, padding: "15px 26px", borderRadius: 999 }}>Learn more</a>
             </div>
           </div>
@@ -342,151 +343,16 @@ export function NewHome() {
           />
         </section>
 
-        {/* Calculator */}
+        {/* Book a free call (replaces the price calculator) */}
         <section id="calculator" style={{ padding: "96px 24px 120px", background: LIGHT }}>
-          <div style={{ maxWidth: 1240, margin: "0 auto", display: "flex", flexDirection: "column", gap: 32 }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <span style={{ fontSize: 14, letterSpacing: 3, textTransform: "uppercase", color: BLUE, fontWeight: 600 }}>Price calculator</span>
-              <h2 style={{ ...heading, fontSize: "clamp(32px, 4.4vw, 56px)" }}>Your price in 30 seconds.</h2>
-              <p style={{ margin: 0, fontSize: 16, color: MUTED }}>Enter your glass sizes in inches. We confirm the exact price after a free measurement.</p>
-            </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start" }}>
-              <div style={{ flex: "999 1 560px", minWidth: 0, background: "#fff", borderRadius: 24, padding: 28, display: "flex", flexDirection: "column", gap: 22 }}>
-                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                  <span style={{ fontWeight: 600, fontSize: 15 }}>1. Choose your option</span>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-                    {(
-                      [
-                        { id: "pro", label: "Pro Install", note: `$${PRICING.base}/sq ft · Film + installation` },
-                        { id: "diy", label: "DIY", note: "$30/sq ft · Film shipped to you" },
-                      ] as const
-                    ).map((t) => {
-                      const on = tier === t.id;
-                      return (
-                        <button
-                          key={t.id}
-                          type="button"
-                          onClick={() => setTier(t.id)}
-                          style={{
-                            display: "flex",
-                            flexDirection: "column",
-                            alignItems: "flex-start",
-                            gap: 2,
-                            padding: "12px 16px",
-                            minHeight: 44,
-                            borderRadius: 14,
-                            cursor: "pointer",
-                            fontFamily: "inherit",
-                            background: on ? BLUE : "#fff",
-                            color: on ? "#fff" : NAVY,
-                            border: `2px solid ${on ? BLUE : LINE}`,
-                          }}
-                        >
-                          <span style={{ fontWeight: 700, fontSize: 16 }}>{t.label}</span>
-                          <span style={{ fontSize: 13 }}>{t.note}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                  <span style={{ fontWeight: 600, fontSize: 15 }}>2. Add your windows or glass doors</span>
-                  {sized.map((r) => (
-                    <div key={r.id} style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-end", background: LIGHT, borderRadius: 14, padding: 14 }}>
-                      <label style={{ ...label, flex: "1 1 100px" }}>
-                        Width (in)
-                        <input type="number" min={1} inputMode="decimal" value={r.w} onChange={(e) => setRow(r.id, "w", e.target.value)} style={input} />
-                      </label>
-                      <label style={{ ...label, flex: "1 1 100px" }}>
-                        Height (in)
-                        <input type="number" min={1} inputMode="decimal" value={r.h} onChange={(e) => setRow(r.id, "h", e.target.value)} style={input} />
-                      </label>
-                      <label style={{ ...label, flex: "1 1 80px" }}>
-                        Qty
-                        <input type="number" min={1} inputMode="numeric" value={r.q} onChange={(e) => setRow(r.id, "q", e.target.value)} style={input} />
-                      </label>
-                      <span style={{ fontSize: 14, color: MUTED, paddingBottom: 12, minWidth: 70 }}>{r.area.toFixed(1)} sq ft</span>
-                      {rows.length > 1 && (
-                        <button type="button" aria-label="Remove this window" onClick={() => setRows((rs) => rs.filter((x) => x.id !== r.id))} style={{ height: 44, width: 44, border: `1px solid ${LINE}`, background: "#fff", borderRadius: 10, cursor: "pointer", fontSize: 18, color: MUTED }}>
-                          ×
-                        </button>
-                      )}
-                    </div>
-                  ))}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setRows((rs) => [...rs, { id: nextId, w: "36", h: "48", q: "1" }]);
-                      setNextId((n) => n + 1);
-                    }}
-                    style={{ alignSelf: "flex-start", height: 44, padding: "0 18px", border: `1px dashed ${BLUE}`, background: "transparent", borderRadius: 999, fontWeight: 600, color: BLUE, cursor: "pointer", fontFamily: "inherit" }}
-                  >
-                    + Add another window
-                  </button>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "flex-end", marginTop: 8 }}>
-                    <label style={{ ...label, width: 180 }}>
-                      3. Zones (transformers)
-                      <input type="number" min={1} inputMode="numeric" value={zones} onChange={(e) => setZones(e.target.value)} style={input} />
-                    </label>
-                    <span style={{ fontSize: 14, color: MUTED, paddingBottom: 12, maxWidth: 360 }}>
-                      ${PRICING.perZone} per zone. One zone = one group of glass that switches together.
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div style={{ flex: "1 1 340px", background: NAVY, color: "#fff", borderRadius: 24, padding: 28, display: "flex", flexDirection: "column", gap: 14 }}>
-                <span style={{ fontSize: 13, letterSpacing: 2, textTransform: "uppercase", color: "#93b4f5", fontWeight: 600 }}>Your estimate</span>
-                <span style={{ ...heading, fontSize: 56, letterSpacing: "-0.05em" }}>{money(total)}</span>
-                <span style={{ fontSize: 14, color: LINE }}>
-                  {tier === "pro" ? "Pro Install" : "DIY"} · {sqft.toFixed(1)} sq ft · {rateText} · {zoneCount} {zoneCount === 1 ? "zone" : "zones"} (${zoneCount * PRICING.perZone})
-                </span>
-                <div style={{ borderTop: "1px solid #2a3d66", paddingTop: 14, display: "flex", justifyContent: "space-between", fontWeight: 600, fontSize: 15 }}>
-                  <span>50% deposit to book</span>
-                  <span>{money(total / 2)}</span>
-                </div>
-                {status === "sent" ? (
-                  <div style={{ borderTop: "1px solid #2a3d66", paddingTop: 16, display: "flex", flexDirection: "column", gap: 6 }}>
-                    <strong style={{ fontSize: 18 }}>Thank you!</strong>
-                    <span style={{ fontSize: 15, color: LINE, lineHeight: 1.5 }}>We&apos;ll call or text you shortly to schedule your free measurement.</span>
-                  </div>
-                ) : (
-                  <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 10, borderTop: "1px solid #2a3d66", paddingTop: 16 }}>
-                    <span style={{ fontWeight: 600 }}>Lock in your exact quote</span>
-                    {(
-                      [
-                        ["name", "Name", "text", "name"],
-                        ["phone", "Phone", "tel", "tel"],
-                        ["email", "Email", "email", "email"],
-                        ["city", "City", "text", "address-level2"],
-                      ] as const
-                    ).map(([key, text, type, auto]) => (
-                      <label key={key} style={{ ...label, color: LINE }}>
-                        {text}
-                        <input
-                          type={type}
-                          autoComplete={auto}
-                          required={key !== "city"}
-                          value={form[key]}
-                          onChange={(e) => {
-                            const v = key === "phone" ? formatUsPhone(e.target.value) : e.target.value;
-                            setForm((f) => ({ ...f, [key]: v }));
-                          }}
-                          inputMode={key === "phone" ? "numeric" : undefined}
-                          maxLength={key === "phone" ? 14 : undefined}
-                          placeholder={key === "phone" ? "(312) 555-1234" : key === "email" ? "name@gmail.com" : undefined}
-                          style={{ ...input, background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.25)", color: "#fff", caretColor: "#fff", fontSize: 15, padding: "0 12px" }}
-                        />
-                      </label>
-                    ))}
-                    <button type="submit" disabled={status === "sending"} style={{ height: 52, border: "none", borderRadius: 999, background: "#fff", color: NAVY, fontWeight: 700, fontSize: 16, cursor: "pointer", fontFamily: "inherit" }}>
-                      {status === "sending" ? "Sending…" : "Send me my exact quote"}
-                    </button>
-                    {status === "error" && <span style={{ fontSize: 14, color: "#fca5a5" }}>{error}</span>}
-                    <span style={{ fontSize: 12, color: LINE }}>Free measurement. No obligation.</span>
-                  </form>
-                )}
-              </div>
+          <div style={{ maxWidth: 820, margin: "0 auto", background: NAVY, borderRadius: 28, padding: "48px clamp(20px, 4vw, 48px)", display: "flex", flexDirection: "column", gap: 18 }}>
+            <span style={{ fontSize: 14, letterSpacing: 3, textTransform: "uppercase", color: "#93b4f5", fontWeight: 600 }}>Book your free call</span>
+            <h2 style={{ ...heading, fontSize: "clamp(32px, 4vw, 52px)", color: "#fff" }}>Your price in one short call.</h2>
+            <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "#c8d3e6" }}>
+              Pick a time and we call you. No home visit needed. Pricing starts at $43/sq ft, installation included.
+            </p>
+            <div className="demo-form-dark">
+              <DemoForm />
             </div>
           </div>
         </section>
@@ -502,7 +368,7 @@ export function NewHome() {
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 15 }}>
             <span style={{ fontSize: 12, letterSpacing: 2, color: "#93b4f5", fontWeight: 600 }}>GET STARTED</span>
-            <a href="#calculator" style={{ color: "#fff", textDecoration: "none" }}>Price calculator</a>
+            <a href="#calculator" style={{ color: "#fff", textDecoration: "none" }}>Get a price</a>
             <a href={business.phoneHref} style={{ color: "#fff", textDecoration: "none" }}>{business.phone}</a>
             <a href={`mailto:${business.email}`} style={{ color: "#fff", textDecoration: "none" }}>{business.email}</a>
           </div>
