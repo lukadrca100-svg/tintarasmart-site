@@ -5,9 +5,9 @@ import { ScrollToBook } from "@/components/demo/ScrollToBook";
 
 /** Short link for Reels and bios: same page as /demo, opens at the booking form. */
 export const metadata: Metadata = {
-  title: "Free Smart Film Estimate",
+  title: "Free Smart Film Price Call",
   description:
-    "Enter your window sizes and see your smart film price instantly, then book a free in-home demo in the Chicago area.",
+    "Book a free 10-minute call and get a clear price for smart film on your windows. Homes and businesses in the Chicago area.",
   alternates: { canonical: "/demo" },
 };
 

@@ -84,10 +84,10 @@ function Arrow() {
 
 export function DemoLanding({ form }: { form: ReactNode }) {
   return (
-    <div style={{ fontFamily: "var(--font-inter), Inter, system-ui, sans-serif", color: NAVY, background: "#fff" }}>
+    <div id="top" style={{ fontFamily: "var(--font-inter), Inter, system-ui, sans-serif", color: NAVY, background: "#fff" }}>
       <header style={{ position: "sticky", top: 0, zIndex: 6, background: "#fff", borderBottom: "1px solid #e6ecf5" }}>
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "14px 24px", display: "flex", gap: 16, alignItems: "center", justifyContent: "space-between" }}>
-          <a href="/" style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <a href="#top" style={{ display: "flex", alignItems: "center", gap: 12 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/logo-mark.png" alt="" style={{ height: 38, width: "auto" }} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
