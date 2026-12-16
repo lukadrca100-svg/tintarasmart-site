@@ -39,6 +39,7 @@ const included = [
 const choices = [
   { title: "Book my free call", sub: "Takes 60 seconds, we call you", href: "#book", dark: false, type: "" },
   { title: `Call ${business.phone}`, sub: "Talk to Luka right now", href: business.phoneHref, dark: false, type: "" },
+  { title: "Price calculator", sub: "Know your sizes? See your price now", href: "/#calculator", dark: false, type: "", newTab: true },
   { title: "For my home", sub: "Bathroom, front door, patio, bedroom", href: "#book", dark: true, type: "residential" },
   { title: "For my business", sub: "Offices, conference and exam rooms", href: "#book", dark: true, type: "commercial" },
 ];
@@ -123,6 +124,7 @@ export function DemoLanding({ form }: { form: ReactNode }) {
                 <a
                   key={c.title}
                   href={c.href}
+                  {...("newTab" in c && c.newTab ? { target: "_blank", rel: "noopener" } : {})}
                   onClick={() => {
                     if (c.type) window.dispatchEvent(new CustomEvent("demo:type", { detail: c.type }));
                   }}
