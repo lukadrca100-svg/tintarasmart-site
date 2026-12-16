@@ -21,12 +21,6 @@ const btnBlue: CSSProperties = {
   borderRadius: 999,
 };
 
-const steps = [
-  { n: "01", title: "Book a free 10-minute call", text: "Fill out the short form and pick a time. It takes 60 seconds." },
-  { n: "02", title: "Measure your glass", text: "We send you a simple guide. Measure just the glass and text us a photo. Rough sizes are fine." },
-  { n: "03", title: "Get your price on the call", text: "Luka gives you a clear price on the phone. Like it? We confirm the sizes on site and install. Want to see it first? We bring a test piece." },
-];
-
 const included = [
   "Professional installation on your existing glass",
   "Remote control, with phone and Alexa control available",
@@ -186,22 +180,34 @@ export function DemoLanding({ form }: { form: ReactNode }) {
           </div>
         </section>
 
-        {/* How the demo works */}
-        <section style={{ padding: "96px 24px", background: LIGHT }}>
-          <div style={{ maxWidth: 1240, margin: "0 auto", display: "flex", flexDirection: "column", gap: 32 }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <span style={kicker}>How it works</span>
-              <h2 style={{ ...heading, fontSize: "clamp(32px, 4.4vw, 56px)" }}>Your price in one short call.</h2>
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 20 }}>
-              {steps.map((s) => (
-                <div key={s.n} style={{ background: "#fff", borderRadius: 22, padding: 28, display: "flex", flexDirection: "column", gap: 10 }}>
-                  <span style={{ ...heading, fontSize: 36, color: BLUE }}>{s.n}</span>
-                  <strong style={{ fontSize: 19 }}>{s.title}</strong>
-                  <span style={{ fontSize: 15, lineHeight: 1.55, color: MUTED }}>{s.text}</span>
-                </div>
-              ))}
-            </div>
+        {/* Big call to action */}
+        <section style={{ padding: "64px 16px", background: LIGHT }}>
+          <div style={{ maxWidth: 720, margin: "0 auto", display: "flex", flexDirection: "column", alignItems: "center", gap: 14, textAlign: "center" }}>
+            <a
+              href="#book"
+              style={{
+                width: "100%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 14,
+                background: BLUE,
+                color: "#fff",
+                textDecoration: "none",
+                fontWeight: 800,
+                fontSize: "clamp(22px, 3.4vw, 30px)",
+                letterSpacing: "-0.02em",
+                padding: "28px 24px",
+                borderRadius: 24,
+                boxShadow: "0 18px 40px rgba(29,78,216,0.35)",
+              }}
+            >
+              Book my free call
+              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style={{ flex: "none" }}>
+                <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+            <span style={{ fontSize: 15, color: MUTED }}>Takes 60 seconds. We call you and give you a clear price.</span>
           </div>
         </section>
 
