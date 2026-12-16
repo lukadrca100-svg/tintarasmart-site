@@ -22,9 +22,9 @@ const btnBlue: CSSProperties = {
 };
 
 const steps = [
-  { n: "01", title: "Book in 60 seconds", text: "Fill out the short form. We call or text you within 24 hours to pick a time." },
-  { n: "02", title: "Try it on your own glass", text: "We put a test piece right on your window or door. You switch it clear and private yourself." },
-  { n: "03", title: "Exact price on the spot", text: "We measure everything and give you a clear price. No pressure, no obligation." },
+  { n: "01", title: "Book a free 10-minute call", text: "Fill out the short form and pick a time. It takes 60 seconds." },
+  { n: "02", title: "Measure your glass", text: "We send you a simple guide. Measure just the glass and text us a photo. Rough sizes are fine." },
+  { n: "03", title: "Get your price on the call", text: "Luka gives you a clear price on the phone. Like it? We confirm the sizes on site and install. Want to see it first? We bring a test piece." },
 ];
 
 const included = [
@@ -45,10 +45,11 @@ export function DemoLanding({ form }: { form: ReactNode }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/logo-mark.png" alt="" style={{ height: 38, width: "auto" }} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/logo-wordmark.png" alt={business.name} style={{ height: 28, width: "auto" }} />
+            <img src="/brand/logo-wordmark.png" alt={business.name} style={{ height: 24, width: "auto", maxWidth: "48vw" }} />
           </a>
           <a href={business.phoneHref} style={{ ...btnBlue, padding: "11px 18px", fontSize: 15 }}>
-            Call {business.phone}
+            <span className="sm:hidden">Call</span>
+            <span className="hidden sm:inline">Call {business.phone}</span>
           </a>
         </div>
       </header>
@@ -61,20 +62,21 @@ export function DemoLanding({ form }: { form: ReactNode }) {
           </video>
           <div style={{ position: "relative", maxWidth: 1240, margin: "0 auto", padding: "72px 16px", display: "flex", flexWrap: "wrap", gap: 48, alignItems: "center" }}>
             <div style={{ flex: "999 1 480px", minWidth: 0, display: "flex", flexDirection: "column", gap: 22, color: "#fff" }}>
-              <span style={{ ...kicker, color: "#bcd0f7" }}>Free in-home demo · Chicago &amp; suburbs</span>
+              <span style={{ ...kicker, color: "#bcd0f7" }}>Free 10-minute call · Chicago &amp; suburbs</span>
               <h1 style={{ ...heading, fontSize: "clamp(44px, 6vw, 84px)", lineHeight: 0.98 }}>
                 Clear glass. Total privacy. One tap.
               </h1>
               <p style={{ margin: 0, fontSize: 19, lineHeight: 1.55, color: "#e3ebfa", maxWidth: 540 }}>
-                Smart film turns the glass you already have into privacy glass. Watch it switch, then see it on your own windows with a free demo.
+                Smart film turns the glass you already have into privacy glass. Book a quick call and get a clear price for your windows, no home visit needed.
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-                <a href="#book" style={{ ...btnBlue, background: "#fff", color: NAVY }}>Book my free demo</a>
+                <a href="#book" style={{ ...btnBlue, background: "#fff", color: NAVY }}>Book my free call</a>
                 <a href={business.phoneHref} style={{ border: "1px solid #bcd0f7", color: "#fff", textDecoration: "none", fontWeight: 600, padding: "16px 28px", borderRadius: 999 }}>
                   Call {business.phone}
                 </a>
               </div>
-              <span style={{ fontSize: 14, color: "#c8d3e6" }}>5.0 on Google · No obligation · We come to you</span>
+              <span style={{ fontSize: 15, color: "#fff", fontWeight: 600 }}>From $43/sq ft, installation included</span>
+              <span style={{ fontSize: 14, color: "#c8d3e6" }}>5.0 on Google · No obligation · 2-year warranty</span>
             </div>
             <div style={{ flex: "1 1 540px", display: "flex", justifyContent: "center", gap: 14 }}>
               {[
@@ -95,8 +97,8 @@ export function DemoLanding({ form }: { form: ReactNode }) {
         <section style={{ padding: "96px 24px", background: LIGHT }}>
           <div style={{ maxWidth: 1240, margin: "0 auto", display: "flex", flexDirection: "column", gap: 32 }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <span style={kicker}>How the free demo works</span>
-              <h2 style={{ ...heading, fontSize: "clamp(32px, 4.4vw, 56px)" }}>See it on your own glass first.</h2>
+              <span style={kicker}>How it works</span>
+              <h2 style={{ ...heading, fontSize: "clamp(32px, 4.4vw, 56px)" }}>Your price in one short call.</h2>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 20 }}>
               {steps.map((s) => (
@@ -133,10 +135,10 @@ export function DemoLanding({ form }: { form: ReactNode }) {
         {/* Booking form */}
         <section id="book" style={{ padding: "0 24px 96px" }}>
           <div style={{ maxWidth: 820, margin: "0 auto", background: NAVY, borderRadius: 28, padding: "48px clamp(20px, 4vw, 48px)", display: "flex", flexDirection: "column", gap: 18 }}>
-            <span style={{ ...kicker, color: "#93b4f5" }}>Book your free demo</span>
-            <h2 style={{ ...heading, fontSize: "clamp(32px, 4vw, 52px)", color: "#fff" }}>Pick a time, we come to you.</h2>
+            <span style={{ ...kicker, color: "#93b4f5" }}>Book your free call</span>
+            <h2 style={{ ...heading, fontSize: "clamp(32px, 4vw, 52px)", color: "#fff" }}>Pick a time, we call you.</h2>
             <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "#c8d3e6" }}>
-              Takes 60 seconds. We call or text you within 24 hours.
+              Takes 60 seconds. Pricing starts at $43/sq ft, installation included.
             </p>
             <div className="demo-form-dark">{form}</div>
           </div>

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import clsx from "clsx";
-import { CheckCircle2, ImagePlus, Phone, Plus, Trash2, X } from "lucide-react";
+import { CheckCircle2, ChevronDown, ImagePlus, Phone, Plus, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { business } from "@/lib/constants";
 import { PRICING, estimate, isValidEmail, normalizePhone, sqftOf, type WindowRow } from "@/lib/validate";
@@ -26,7 +26,7 @@ const glassOptions = [
   "Something else",
 ];
 
-const timeOptions = ["Weekday morning", "Weekday afternoon", "Weekday evening", "Saturday"];
+const timeOptions = ["Morning", "Afternoon", "Evening", "Saturday"];
 
 const MAX_PHOTOS = 5;
 
@@ -109,6 +109,7 @@ export function DemoForm() {
   const [photos, setPhotos] = useState<{ file: File; url: string }[]>([]);
   const [errors, setErrors] = useState<{ name?: string; city?: string; phone?: string; email?: string; windows?: string }>({});
   const [showSummary, setShowSummary] = useState(false);
+  const [showExtras, setShowExtras] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
 
   useEffect(() => () => photos.forEach((p) => URL.revokeObjectURL(p.url)), [photos]);
@@ -147,12 +148,12 @@ export function DemoForm() {
     if (!normalizePhone(phone)) next.phone = "Enter a 10-digit phone number, like (708) 555-1234.";
     if (!isValidEmail(email)) next.email = "Enter a valid email, like jane@gmail.com.";
     const halfFilled = rows.some((r) => (r.width > 0) !== (r.height > 0));
-    if (filledRows.length === 0) next.windows = "Enter the width and height of at least one window.";
-    else if (halfFilled) next.windows = "Each window needs both a width and a height.";
+    if (halfFilled) next.windows = "Each window needs both a width and a height.";
     setErrors(next);
     const ok = Object.keys(next).length === 0;
     setShowSummary(!ok);
     if (!ok) {
+      if (next.windows) setShowExtras(true);
       const firstId = next.name ? "demo-name" : next.phone ? "demo-phone" : next.city ? "demo-city" : next.email ? "demo-email" : "demo-windows";
       document.getElementById(firstId)?.scrollIntoView({ behavior: "smooth", block: "center" });
     }
@@ -183,7 +184,7 @@ export function DemoForm() {
 
       const res = await fetch("/api/quote", { method: "POST", body: formData });
       if (!res.ok) throw new Error("Request failed");
-      window.fbq?.("track", "Lead", { content_name: "Free demo" });
+      window.fbq?.("track", "Lead", { content_name: "Call booked" });
       setStatus("success");
     } catch {
       setStatus("error");
@@ -194,10 +195,17 @@ export function DemoForm() {
     return (
       <div className="rounded-[3px] border border-border-strong bg-background-elevated p-8 text-center sm:p-10">
         <CheckCircle2 size={40} className="mx-auto text-accent-strong" />
-        <h3 className="mt-6 font-display text-3xl text-foreground">You&apos;re booked in.</h3>
+        <h3 className="mt-6 font-display text-3xl text-foreground">Your call is booked.</h3>
         <p className="mx-auto mt-4 max-w-sm text-muted">
-          Luka will call or text you within 24 hours to pick a time for your free demo.
-          Can&apos;t wait? Call us now.
+          Luka will call you within 24 hours{bestTime ? ` (${bestTime.toLowerCase()})` : ""}. To get your exact price on the call, have this ready:
+        </p>
+        <ol className="mx-auto mt-6 max-w-sm space-y-3 text-left text-sm text-muted">
+          <li><strong className="text-foreground">1. Measure just the glass</strong>, not the frame: width × height, in inches.</li>
+          <li><strong className="text-foreground">2. Note how many</strong> windows or doors you want done.</li>
+          <li><strong className="text-foreground">3. Text 1 or 2 photos</strong> of the glass to {business.phone}.</li>
+        </ol>
+        <p className="mx-auto mt-5 max-w-sm text-xs text-muted-dim">
+          Rough sizes are fine. We confirm exact measurements before anything is made.
         </p>
         <div className="mt-8 flex justify-center">
           <Button href={business.phoneHref} variant="secondary">
@@ -311,8 +319,30 @@ export function DemoForm() {
         </div>
       </div>
 
+      <div className="mt-6">
+        <Label>Best time for a quick call</Label>
+        <div className="grid grid-cols-2 gap-2">
+          {timeOptions.map((option) => (
+            <Chip key={option} active={bestTime === option} onClick={() => setBestTime(option)}>
+              {option}
+            </Chip>
+          ))}
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setShowExtras((v) => !v)}
+        aria-expanded={showExtras}
+        className="mt-6 flex w-full items-center justify-between rounded-[3px] border border-border px-4 py-3 text-left text-sm text-muted hover:text-foreground"
+      >
+        <span>Know your sizes? See your price now <span className="text-muted-dim">(optional)</span></span>
+        <ChevronDown size={16} className={clsx("transition-transform", showExtras && "rotate-180")} />
+      </button>
+
+      {showExtras && (<>
       {/* Measurements */}
-      <div className="mt-6 rounded-[3px] border border-border p-4 sm:p-5">
+      <div className="mt-3 rounded-[3px] border border-border p-4 sm:p-5">
         <div className="flex items-baseline justify-between gap-3">
           <div className="text-[0.65rem] uppercase tracking-[0.14em] text-muted-dim">
             Instant price
@@ -324,7 +354,7 @@ export function DemoForm() {
           )}
         </div>
         <p className="mt-1.5 text-xs text-muted-dim">
-          Measure just the glass, in inches, and see your price instantly. We confirm exact sizes at the demo.
+          Measure just the glass, in inches, and see your price instantly. We confirm exact sizes before anything is made.
         </p>
 
         <div id="demo-windows" className="mt-4 space-y-3">
@@ -438,7 +468,7 @@ export function DemoForm() {
               </div>
             </div>
             <p className="mt-3 text-[0.7rem] leading-relaxed text-muted-dim">
-              Plus sales tax. Final price confirmed after we measure at your free demo.
+              Plus sales tax. Final price confirmed after we measure on site.
             </p>
           </div>
         )}
@@ -487,17 +517,6 @@ export function DemoForm() {
       </div>
 
       <div className="mt-6">
-        <Label>Best time for the demo</Label>
-        <div className="grid grid-cols-2 gap-2">
-          {timeOptions.map((option) => (
-            <Chip key={option} active={bestTime === option} onClick={() => setBestTime(option)}>
-              {option}
-            </Chip>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-6">
         <Label htmlFor="demo-notes">Questions or notes (optional)</Label>
         <textarea
           id="demo-notes"
@@ -505,24 +524,23 @@ export function DemoForm() {
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           className={clsx(fieldClasses, "border-border-strong resize-y")}
-          placeholder="Anything you want us to know or ask before the demo"
+          placeholder="Anything you want us to know before the call"
         />
       </div>
+      </>)}
 
       {showSummary && Object.values(errors).some(Boolean) && (
         <p role="alert" className="mt-7 rounded-[3px] border border-red-400 bg-red-500/10 px-4 py-3 text-center text-sm text-red-400">
-          Can&apos;t send yet. Please fill in the fields marked in red above, including your window measurements.
+          Can&apos;t send yet. Please fill in the fields marked in red above.
         </p>
       )}
 
       <Button type="submit" variant="primary" className={clsx(showSummary && Object.values(errors).some(Boolean) ? "mt-3" : "mt-7", "w-full")} icon>
-        {status === "submitting" ? "Sending..." : price ? "Lock In My Price" : "Book My Free Demo"}
+        {status === "submitting" ? "Sending..." : "Book My Free Call"}
       </Button>
 
       <p className="mt-3 text-center text-xs text-muted-dim">
-        {price
-          ? "Free in-home demo, no obligation. We confirm your measurements and schedule your install."
-          : "Free, no obligation. We only use your info to schedule the visit."}
+        Free 10-minute call, no obligation. We only use your info to reach you.
       </p>
 
       {status === "error" && (

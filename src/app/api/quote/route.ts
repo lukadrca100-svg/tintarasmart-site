@@ -32,9 +32,6 @@ export async function POST(request: Request) {
   const phone = formatPhone(phoneDigits);
   const propertyType = get("propertyType");
   const windowsText = formatWindows(get("windows"), Number(get("zones")) || 1);
-  if (isDemo && !windowsText) {
-    return NextResponse.json({ error: "Please enter your window measurements." }, { status: 400 });
-  }
   const attachments = await collectPhotos(formData);
 
   const lines = [
@@ -45,14 +42,14 @@ export async function POST(request: Request) {
       `Tip: ${propertyType === "commercial" ? "Firma" : propertyType === "residential" ? "Kuca" : propertyType}`,
     get("glass") && `Staklo: ${get("glass")}`,
     get("windowCount") && `Broj prozora: ${get("windowCount")}`,
-    get("bestTime") && `Najbolje vrijeme: ${get("bestTime")}`,
+    get("bestTime") && `Najbolje vrijeme za poziv: ${get("bestTime")}`,
     get("message") && `Poruka: ${get("message")}`,
     windowsText && `\nMjere stakla:\n${windowsText}`,
     attachments.length > 0 && `\nSlike: ${attachments.length} (u prilogu)`,
     `\nIzvor: ${isDemo ? "Landing page /demo" : "Sajt, quote forma"}`,
   ].filter(Boolean) as string[];
 
-  const title = isDemo ? `Besplatni demo: ${name}` : `Novi upit sa sajta: ${name}`;
+  const title = isDemo ? `Zakazan poziv: ${name}` : `Novi upit sa sajta: ${name}`;
   const text = lines.join("\n");
 
   console.log("Website lead:", title, text.replace(/\n/g, " | "));
