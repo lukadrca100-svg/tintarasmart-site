@@ -2,12 +2,10 @@
 
 import { useEffect, useState } from "react";
 import clsx from "clsx";
-import { CheckCircle2, ChevronDown, ImagePlus, Phone, Plus, Trash2, X } from "lucide-react";
+import { CheckCircle2, ChevronDown, ImagePlus, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { business } from "@/lib/constants";
-import { PRICING, estimate, isValidEmail, normalizePhone, sqftOf, type WindowRow } from "@/lib/validate";
-
-const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+import { isValidEmail, normalizePhone, sqftOf, type WindowRow } from "@/lib/validate";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -105,7 +103,7 @@ export function DemoForm() {
   const [bestTime, setBestTime] = useState("");
   const [notes, setNotes] = useState("");
   const [rows, setRows] = useState<WindowRow[]>([emptyRow()]);
-  const [zones, setZones] = useState(1);
+  const [zones] = useState(1);
   const [photos, setPhotos] = useState<{ file: File; url: string }[]>([]);
   const [errors, setErrors] = useState<{ name?: string; city?: string; phone?: string; email?: string; windows?: string }>({});
   const [showSummary, setShowSummary] = useState(false);
@@ -117,15 +115,11 @@ export function DemoForm() {
   const toggleGlass = (option: string) =>
     setGlass((prev) => (prev.includes(option) ? prev.filter((g) => g !== option) : [...prev, option]));
 
-  const updateRow = (i: number, patch: Partial<WindowRow>) =>
-    setRows((prev) => prev.map((r, idx) => (idx === i ? { ...r, ...patch } : r)));
-
   const filledRows = rows.filter((r) => r.width > 0 && r.height > 0);
   const totalSqft = Math.round(filledRows.reduce((s, r) => s + sqftOf(r), 0) * 10) / 10;
   const totalPanels = filledRows.reduce((s, r) => s + Math.max(1, r.qty), 0);
   const maxZones = Math.max(1, totalPanels);
   const zoneCount = Math.min(Math.max(1, zones), maxZones);
-  const price = totalSqft > 0 ? estimate(totalSqft, zoneCount) : null;
 
   const addPhotos = async (files: FileList | null) => {
     if (!files) return;
@@ -147,14 +141,11 @@ export function DemoForm() {
     if (!city.trim()) next.city = "Please enter your city.";
     if (!normalizePhone(phone)) next.phone = "Enter a 10-digit phone number, like (708) 555-1234.";
     if (!isValidEmail(email)) next.email = "Enter a valid email, like jane@gmail.com.";
-    const halfFilled = rows.some((r) => (r.width > 0) !== (r.height > 0));
-    if (halfFilled) next.windows = "Each window needs both a width and a height.";
     setErrors(next);
     const ok = Object.keys(next).length === 0;
     setShowSummary(!ok);
     if (!ok) {
-      if (next.windows) setShowExtras(true);
-      const firstId = next.name ? "demo-name" : next.phone ? "demo-phone" : next.city ? "demo-city" : next.email ? "demo-email" : "demo-windows";
+      const firstId = next.name ? "demo-name" : next.phone ? "demo-phone" : next.city ? "demo-city" : "demo-email";
       document.getElementById(firstId)?.scrollIntoView({ behavior: "smooth", block: "center" });
     }
     return ok;
@@ -336,146 +327,13 @@ export function DemoForm() {
         aria-expanded={showExtras}
         className="mt-6 flex w-full items-center justify-between rounded-[3px] border border-border px-4 py-3 text-left text-sm text-muted hover:text-foreground"
       >
-        <span>Know your sizes? See your price now <span className="text-muted-dim">(optional)</span></span>
+        <span>Add photos or a note <span className="text-muted-dim">(optional)</span></span>
         <ChevronDown size={16} className={clsx("transition-transform", showExtras && "rotate-180")} />
       </button>
 
       {showExtras && (<>
-      {/* Measurements */}
-      <div className="mt-3 rounded-[3px] border border-border p-4 sm:p-5">
-        <div className="flex items-baseline justify-between gap-3">
-          <div className="text-[0.65rem] uppercase tracking-[0.14em] text-muted-dim">
-            Instant price
-          </div>
-          {totalSqft > 0 && (
-            <div className="text-xs text-accent-strong">
-              {totalPanels} {totalPanels === 1 ? "panel" : "panels"} · {totalSqft} sq ft
-            </div>
-          )}
-        </div>
-        <p className="mt-1.5 text-xs text-muted-dim">
-          Measure just the glass, in inches, and see your price instantly. We confirm exact sizes before anything is made.
-        </p>
-
-        <div id="demo-windows" className="mt-4 space-y-3">
-          {rows.map((row, i) => (
-            <div key={i} className="grid grid-cols-[1fr_auto] gap-2 sm:grid-cols-[1.4fr_0.7fr_0.7fr_0.5fr_auto]">
-              <input
-                aria-label={`Window ${i + 1} name`}
-                value={row.label}
-                onChange={(e) => updateRow(i, { label: e.target.value })}
-                placeholder={i === 0 ? "e.g. Front door" : `Window ${i + 1}`}
-                className={clsx(fieldClasses, "col-span-2 border-border-strong sm:col-span-1")}
-              />
-              <div className="col-span-2 grid grid-cols-[1fr_1fr_0.7fr_auto] gap-2 sm:contents">
-                {(
-                  [
-                    ["width", "W in"],
-                    ["height", "H in"],
-                    ["qty", "Qty"],
-                  ] as const
-                ).map(([key, ph]) => (
-                  <input
-                    key={key}
-                    aria-label={`Window ${i + 1} ${key}`}
-                    type="number"
-                    inputMode="decimal"
-                    min={key === "qty" ? 1 : 0}
-                    value={row[key] || ""}
-                    onChange={(e) => {
-                      updateRow(i, { [key]: Math.max(0, Number(e.target.value) || 0) });
-                      if (errors.windows) setErrors((p) => ({ ...p, windows: undefined }));
-                    }}
-                    onWheel={(e) => e.currentTarget.blur()}
-                    placeholder={ph}
-                    className={clsx(
-                      fieldClasses,
-                      errors.windows && key !== "qty" && !row[key] ? "border-red-400" : "border-border-strong",
-                      "px-3 text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                    )}
-                  />
-                ))}
-                <button
-                  type="button"
-                  onClick={() => setRows((prev) => (prev.length === 1 ? [emptyRow()] : prev.filter((_, idx) => idx !== i)))}
-                  aria-label={`Remove window ${i + 1}`}
-                  className="flex items-center justify-center rounded-[3px] border border-border-strong px-3 text-muted-dim hover:text-foreground"
-                >
-                  <Trash2 size={15} />
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setRows((prev) => [...prev, emptyRow()])}
-          className="mt-3 inline-flex items-center gap-2 text-sm text-accent-strong hover:text-foreground"
-        >
-          <Plus size={15} /> Add another window
-        </button>
-        <FieldError>{errors.windows}</FieldError>
-
-        {totalPanels > 0 && (
-          <div className="mt-5 border-t border-border pt-4">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <div className="text-sm text-foreground">Separate switches (zones)</div>
-                <p className="mt-0.5 text-xs text-muted-dim">
-                  Each zone switches on its own and needs its own transformer (+{usd.format(PRICING.perZone)}).
-                </p>
-              </div>
-              <div className="flex shrink-0 items-center rounded-[3px] border border-border-strong">
-                <button
-                  type="button"
-                  aria-label="Fewer zones"
-                  onClick={() => setZones(Math.max(1, zoneCount - 1))}
-                  className="px-3 py-2 text-muted hover:text-foreground disabled:opacity-30"
-                  disabled={zoneCount <= 1}
-                >
-                  −
-                </button>
-                <span className="w-8 text-center text-sm text-foreground" aria-live="polite">{zoneCount}</span>
-                <button
-                  type="button"
-                  aria-label="More zones"
-                  onClick={() => setZones(Math.min(maxZones, zoneCount + 1))}
-                  className="px-3 py-2 text-muted hover:text-foreground disabled:opacity-30"
-                  disabled={zoneCount >= maxZones}
-                >
-                  +
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {price && (
-          <div className="mt-5 rounded-[3px] bg-accent/10 p-4">
-            <div className="flex items-baseline justify-between gap-3">
-              <span className="text-[0.65rem] uppercase tracking-[0.14em] text-accent-strong">Your estimate</span>
-              <span className="font-display text-3xl text-foreground">{usd.format(price.total)}</span>
-            </div>
-            <div className="mt-3 space-y-1 text-xs text-muted">
-              <div className="flex justify-between">
-                <span>{totalSqft} sq ft × {usd.format(price.rate)}/sq ft, installation included</span>
-                <span>{usd.format(price.film)}</span>
-              </div>
-              <div className="flex justify-between">
-                <span>{zoneCount} {zoneCount === 1 ? "transformer" : "transformers"} × {usd.format(PRICING.perZone)}</span>
-                <span>{usd.format(price.transformers)}</span>
-              </div>
-            </div>
-            <p className="mt-3 text-[0.7rem] leading-relaxed text-muted-dim">
-              Plus sales tax. Final price confirmed after we measure on site.
-            </p>
-          </div>
-        )}
-      </div>
-
       {/* Photos */}
-      <div className="mt-5">
+      <div className="mt-4">
         <Label htmlFor="demo-photos">Photos of your glass (optional)</Label>
         <div className="flex flex-wrap gap-3">
           {photos.map((p, i) => (
