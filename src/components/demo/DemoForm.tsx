@@ -112,6 +112,16 @@ export function DemoForm() {
 
   useEffect(() => () => photos.forEach((p) => URL.revokeObjectURL(p.url)), [photos]);
 
+  // The landing page's "Home" / "Business" cards preselect the property type.
+  useEffect(() => {
+    const onPick = (e: Event) => {
+      const t = (e as CustomEvent<string>).detail;
+      if (t === "residential" || t === "commercial") setPropertyType(t);
+    };
+    window.addEventListener("demo:type", onPick);
+    return () => window.removeEventListener("demo:type", onPick);
+  }, []);
+
   const toggleGlass = (option: string) =>
     setGlass((prev) => (prev.includes(option) ? prev.filter((g) => g !== option) : [...prev, option]));
 
