@@ -184,7 +184,9 @@ export function DemoLanding({ form }: { form: ReactNode }) {
         <section style={{ padding: "64px 16px", background: LIGHT }}>
           <div style={{ maxWidth: 720, margin: "0 auto", display: "flex", flexDirection: "column", alignItems: "center", gap: 14, textAlign: "center" }}>
             <a
-              href="#book"
+              href="/#calculator"
+              target="_blank"
+              rel="noopener"
               style={{
                 width: "100%",
                 display: "flex",
@@ -202,12 +204,12 @@ export function DemoLanding({ form }: { form: ReactNode }) {
                 boxShadow: "0 18px 40px rgba(29,78,216,0.35)",
               }}
             >
-              Book my free call
+              Price calculator
               <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style={{ flex: "none" }}>
                 <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
-            <span style={{ fontSize: 15, color: MUTED }}>Takes 60 seconds. We call you and give you a clear price.</span>
+            <span style={{ fontSize: 15, color: MUTED }}>Know your sizes? See your price now. Opens in a new tab.</span>
           </div>
         </section>
 
