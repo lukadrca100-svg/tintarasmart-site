@@ -68,6 +68,9 @@ export default function TermsPage() {
                 {business.phone} or {business.email}.
               </p>
               <p>
+                <strong className="text-foreground">Age:</strong> You must be 18 or older to sign up for text messages.
+              </p>
+              <p>
                 <strong className="text-foreground">Consent:</strong> Agreeing to receive texts is not a condition of
                 any purchase. Carriers are not liable for delayed or undelivered messages.
               </p>
