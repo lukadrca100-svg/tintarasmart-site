@@ -12,6 +12,12 @@ export const metadata: Metadata = {
     "Book a free 10-minute call and get a clear price for smart film on your windows. Homes and businesses in the Chicago area.",
 };
 
-export default function DemoPage() {
-  return <DemoLanding form={<StepForm />} />;
+export default async function DemoPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  // ?step=contact opens the form on the contact + SMS consent step (used as the A2P opt-in URL).
+  const startAtContact = (await searchParams).step === "contact";
+  return <DemoLanding form={<StepForm startAtContact={startAtContact} />} />;
 }

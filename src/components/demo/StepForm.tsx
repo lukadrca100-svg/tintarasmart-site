@@ -65,8 +65,8 @@ function track(name: string, data: Record<string, string | number> = {}) {
 const navy = "#0f2147";
 const blue = "#1d4ed8";
 
-export function StepForm() {
-  const [step, setStep] = useState(0);
+export function StepForm({ startAtContact = false }: { startAtContact?: boolean }) {
+  const [step, setStep] = useState(startAtContact ? questions.length : 0);
   const [a, setA] = useState<Answers>(empty);
   const [stop, setStop] = useState<"" | "rent" | "price" | "looking">("");
   const [name, setName] = useState("");
