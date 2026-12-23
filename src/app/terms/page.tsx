@@ -51,8 +51,8 @@ export default function TermsPage() {
               <p>
                 <strong className="text-foreground">Program:</strong> If you check the SMS consent box on our website
                 form, Tintara Smart LLC will text you about your request, including a link to book your price call,
-                appointment confirmations and reminders, answers to your questions, and occasional follow-ups about the
-                same request.
+                appointment confirmations and reminders, answers to your questions, occasional follow-ups about the same
+                request, and occasional promotional offers.
               </p>
               <p>
                 <strong className="text-foreground">Frequency:</strong> Message frequency varies, usually up to 5

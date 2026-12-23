@@ -293,7 +293,7 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
                 style={{ marginTop: 2, width: 18, height: 18, flex: "none", accentColor: blue }}
               />
               <span>
-                I agree to receive text messages from Tintara Smart LLC about my request, including a link to book my call and appointment reminders. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not required to buy. See our{" "}
+                I agree to receive text messages from Tintara Smart LLC, including transactional messages about my request (booking links, appointment reminders, project updates) and occasional promotional offers. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not required to buy. See our{" "}
                 <a href="/privacy-policy" target="_blank" rel="noopener" style={{ color: blue }}>Privacy Policy</a>.
               </span>
             </label>

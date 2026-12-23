@@ -131,7 +131,8 @@ export default function PrivacyPolicyPage() {
               If you check the box on our website form agreeing to receive
               text messages, Tintara Smart LLC will send you texts about your
               request, such as a link to book your price call, appointment
-              confirmations and reminders, and answers to your questions.
+              confirmations and reminders, and answers to your questions, and
+              occasional promotional offers.
               Message frequency varies, usually up to 5 messages per request.
               Message and data rates may apply. Reply STOP to opt out at any
               time, or HELP for help. Consent to receive texts is not a
