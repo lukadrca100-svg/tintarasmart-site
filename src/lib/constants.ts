@@ -13,7 +13,7 @@ export const business = {
   phoneHref: "tel:+17083361710",
   email: "info@tintarasmart.com",
   // Leave as-is if you operate service-area-only with no public storefront
-  address: null as string | null,
+  address: "Orland Hills, IL 60487" as string | null,
   hours: "Mon–Fri, 8am–6pm",
   social: {
     instagram: "https://www.instagram.com/tintarasmart/",

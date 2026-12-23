@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: `How ${business.name} collects, uses, and protects the information you share with us.`,
 };
 
-const LAST_UPDATED = "September 7, 2026";
+const LAST_UPDATED = "December 23, 2026";
 
 function Section({
   title,
@@ -126,6 +126,26 @@ export default function PrivacyPolicyPage() {
             </ul>
           </Section>
 
+          <Section title="Text Messaging (SMS)">
+            <p>
+              If you check the box on our website form agreeing to receive
+              text messages, Tintara Smart LLC will send you texts about your
+              request, such as a link to book your price call, appointment
+              confirmations and reminders, and answers to your questions.
+              Message frequency varies, usually up to 5 messages per request.
+              Message and data rates may apply. Reply STOP to opt out at any
+              time, or HELP for help. Consent to receive texts is not a
+              condition of any purchase.
+            </p>
+            <p>
+              No mobile information will be shared with third parties or
+              affiliates for marketing or promotional purposes. Text messaging
+              originator opt-in data and consent are not shared with any third
+              parties, except the service providers that send the messages on
+              our behalf.
+            </p>
+          </Section>
+
           <Section title="Cookies & Tracking Technologies">
             <p>
               Our website uses the Meta Pixel and similar tracking
@@ -136,6 +156,12 @@ export default function PrivacyPolicyPage() {
               cookies on your device. This helps us show relevant ads and
               measure ad performance on platforms like Facebook and
               Instagram.
+            </p>
+            <p>
+              We also use Microsoft Clarity to see how visitors use our pages
+              (for example clicks, scrolling and anonymized session
+              recordings) so we can improve the website. Clarity masks
+              sensitive information you type into forms.
             </p>
             <p>
               You can control cookies through your browser settings, and you

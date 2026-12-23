@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DemoForm } from "@/components/demo/DemoForm";
+import { StepForm } from "@/components/demo/StepForm";
 import { DemoLanding } from "@/components/demo/DemoLanding";
 
 /**
@@ -13,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function DemoPage() {
-  return <DemoLanding form={<DemoForm />} />;
+  return <DemoLanding form={<StepForm />} />;
 }
