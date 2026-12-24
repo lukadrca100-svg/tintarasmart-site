@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 /**
  * Video that always plays inside the page: no fullscreen, no picture-in-picture.
  * Tap to play or pause. Playing one video pauses any other on the page.
- * With autoPlay it starts muted as soon as the page opens (browsers block autoplay with sound)
- * and shows a "Tap for sound" button that restarts it from the beginning with sound.
+ * With autoPlay it starts muted as soon as the page opens and shows a "Tap for sound" button.
+ * Sound only turns on when the visitor taps the video, then it restarts from the beginning.
  */
 export default function InlineVideo({ src, poster, autoPlay = false }: { src: string; poster: string; autoPlay?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -14,37 +14,12 @@ export default function InlineVideo({ src, poster, autoPlay = false }: { src: st
   const [progress, setProgress] = useState(0);
   const [muted, setMuted] = useState(autoPlay);
 
-  // Try to start with sound. Browsers only allow that if the visitor already interacted with the site,
-  // so if it is blocked, start muted and turn the sound on at the visitor's first tap, click or key press.
+  // Start muted. Sound only turns on when the visitor taps the video itself.
   useEffect(() => {
     const v = ref.current;
     if (!v || !autoPlay) return;
-    let done = false;
-    const unmute = () => {
-      if (done) return;
-      done = true;
-      v.currentTime = 0;
-      v.muted = false;
-      v.loop = false;
-      setMuted(false);
-      void v.play().catch(() => {});
-      remove();
-    };
-    const events = ["pointerdown", "touchstart", "keydown"] as const;
-    const remove = () => events.forEach((e) => document.removeEventListener(e, unmute));
-    v.muted = false;
-    v.play()
-      .then(() => {
-        done = true;
-        v.loop = false;
-        setMuted(false);
-      })
-      .catch(() => {
-        v.muted = true;
-        void v.play().catch(() => {});
-        events.forEach((e) => document.addEventListener(e, unmute, { once: true }));
-      });
-    return remove;
+    v.muted = true;
+    void v.play().catch(() => {});
   }, [autoPlay]);
 
   const toggle = () => {

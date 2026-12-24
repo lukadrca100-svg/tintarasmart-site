@@ -3,6 +3,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { business } from "@/lib/constants";
 import InlineVideo from "./InlineVideo";
+import DemoCalculator from "./DemoCalculator";
 
 const NAVY = "#0f2147";
 const BLUE = "#1d4ed8";
@@ -80,7 +81,7 @@ const faq = [
   ["How do I clean it?", "A soft cloth and a mild cleaner, no ammonia and nothing rough. A free cleaning kit comes with every install."],
   ["How long does it take?", "Install is about 2 weeks after you approve. Most homes are done in one day."],
   ["Is there a warranty?", "Yes, every install comes with a 2-year film warranty."],
-  ["What happens on the call?", "Luka asks about your glass, you share rough sizes or a photo, and you get a clear price. No pressure and no obligation."],
+  ["What happens on the call?", "We ask about your glass, you share rough sizes or a photo, and you get a clear price. No pressure and no obligation."],
 ] as const;
 
 export function DemoLanding({ form }: { form: ReactNode }) {
@@ -115,48 +116,16 @@ export function DemoLanding({ form }: { form: ReactNode }) {
             <p style={{ margin: 0, fontSize: "clamp(20px, 2.6vw, 26px)", lineHeight: 1.3, fontWeight: 600, color: "#e3ebfa", maxWidth: 560 }}>
               Be in control of your own space.
             </p>
+            <div style={{ width: "100%", maxWidth: 340, borderRadius: 22, overflow: "hidden", boxShadow: "0 24px 60px rgba(0,0,0,0.35)", background: "#000" }}>
+              <InlineVideo src="/media/vsl-howto.mp4" poster="/media/vsl-howto.jpg" autoPlay />
+            </div>
             <div id="start" style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 14, scrollMarginTop: 90 }}>
               <p style={{ margin: 0, fontSize: 17, lineHeight: 1.45, color: "#fff", fontWeight: 600 }}>
-                <span style={{ textDecoration: "underline" }}>Next step</span>: Answer 6 quick questions to get your price.
+                <span style={{ textDecoration: "underline" }}>Next step</span>: Answer a few quick questions to get your price.
               </p>
               {form}
             </div>
             <span style={{ fontSize: 14, color: "#c8d3e6" }}>5.0 on Google · No obligation · 2-year warranty</span>
-            <div style={{ width: "100%", maxWidth: 340, borderRadius: 22, overflow: "hidden", boxShadow: "0 24px 60px rgba(0,0,0,0.35)", background: "#000" }}>
-              <InlineVideo src="/media/vsl-howto.mp4" poster="/media/vsl-howto.jpg" autoPlay />
-            </div>
-          </div>
-        </section>
-
-        {/* Home or business? */}
-        <section style={{ padding: "80px 16px", background: BLUE }}>
-          <div style={{ maxWidth: 1040, margin: "0 auto", display: "flex", flexDirection: "column", gap: 32 }}>
-            <div style={{ textAlign: "center", color: "#fff", display: "flex", flexDirection: "column", gap: 10 }}>
-              <h2 style={{ ...heading, fontWeight: 800, letterSpacing: "-0.04em", fontSize: "clamp(32px, 4.4vw, 52px)" }}>Home or business?</h2>
-              <p style={{ margin: 0, fontSize: 18, color: "#dbe6ff" }}>Same film. Same price. Same 2-year warranty. Only the glass is different.</p>
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20 }}>
-              {compare.map((c) => (
-                <article key={c.title} style={{ background: c.dark ? "#0b1733" : "#fff", color: c.dark ? "#fff" : NAVY, borderRadius: 24, padding: "28px clamp(20px, 3vw, 32px)", display: "flex", flexDirection: "column", gap: 14 }}>
-                  <h3 style={{ ...heading, fontWeight: 800, letterSpacing: "-0.03em", fontSize: 28 }}>{c.title}</h3>
-                  <p style={{ margin: 0, fontSize: 15, lineHeight: 1.5, opacity: 0.8 }}>{c.intro}</p>
-                  <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
-                    {c.rows.map(([label, value]) => (
-                      <li key={label} style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: 16, padding: "14px 0", borderTop: `1px solid ${c.dark ? "rgba(255,255,255,0.14)" : "#e6ecf5"}`, fontSize: 15, lineHeight: 1.45 }}>
-                        <span style={{ fontWeight: 600, opacity: 0.7 }}>{label}</span>
-                        <span>{value}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <a
-                    href="#start"
-                                        style={{ ...btnBlue, textAlign: "center", marginTop: 6, background: c.dark ? "#fff" : NAVY, color: c.dark ? NAVY : "#fff" }}
-                  >
-                    {c.cta}
-                  </a>
-                </article>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -201,13 +170,41 @@ export function DemoLanding({ form }: { form: ReactNode }) {
           </div>
         </section>
 
-        {/* Back to the form */}
-        <section style={{ padding: "0 24px 96px" }}>
-          <div style={{ maxWidth: 820, margin: "0 auto", background: NAVY, borderRadius: 28, padding: "48px clamp(20px, 4vw, 48px)", display: "flex", flexDirection: "column", alignItems: "center", gap: 18, textAlign: "center" }}>
-            <h2 style={{ ...heading, fontSize: "clamp(30px, 4vw, 48px)", color: "#fff" }}>Ready to see your price?</h2>
-            <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "#c8d3e6" }}>6 quick questions, then a free 10 minute call. From $43/sq ft, installed.</p>
-            <a href="#start" style={{ ...btnBlue, background: "#fff", color: NAVY }}>Answer the questions</a>
+        {/* Home or business? */}
+        <section style={{ padding: "80px 16px", background: BLUE }}>
+          <div style={{ maxWidth: 1040, margin: "0 auto", display: "flex", flexDirection: "column", gap: 32 }}>
+            <div style={{ textAlign: "center", color: "#fff", display: "flex", flexDirection: "column", gap: 10 }}>
+              <h2 style={{ ...heading, fontWeight: 800, letterSpacing: "-0.04em", fontSize: "clamp(32px, 4.4vw, 52px)" }}>Home or business?</h2>
+              <p style={{ margin: 0, fontSize: 18, color: "#dbe6ff" }}>Same film. Same price. Same 2-year warranty. Only the glass is different.</p>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20 }}>
+              {compare.map((c) => (
+                <article key={c.title} style={{ background: c.dark ? "#0b1733" : "#fff", color: c.dark ? "#fff" : NAVY, borderRadius: 24, padding: "28px clamp(20px, 3vw, 32px)", display: "flex", flexDirection: "column", gap: 14 }}>
+                  <h3 style={{ ...heading, fontWeight: 800, letterSpacing: "-0.03em", fontSize: 28 }}>{c.title}</h3>
+                  <p style={{ margin: 0, fontSize: 15, lineHeight: 1.5, opacity: 0.8 }}>{c.intro}</p>
+                  <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+                    {c.rows.map(([label, value]) => (
+                      <li key={label} style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: 16, padding: "14px 0", borderTop: `1px solid ${c.dark ? "rgba(255,255,255,0.14)" : "#e6ecf5"}`, fontSize: 15, lineHeight: 1.45 }}>
+                        <span style={{ fontWeight: 600, opacity: 0.7 }}>{label}</span>
+                        <span>{value}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href="#start"
+                                        style={{ ...btnBlue, textAlign: "center", marginTop: 6, background: c.dark ? "#fff" : NAVY, color: c.dark ? NAVY : "#fff" }}
+                  >
+                    {c.cta}
+                  </a>
+                </article>
+              ))}
+            </div>
           </div>
+        </section>
+
+        {/* Price calculator */}
+        <section id="calculator" style={{ padding: "96px 24px", scrollMarginTop: 90 }}>
+          <DemoCalculator />
         </section>
       </main>
 

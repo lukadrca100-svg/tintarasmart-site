@@ -196,7 +196,7 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
             <span style={{ textDecoration: "underline" }}>LAST STEP:</span> Book your free call to get your exact price
           </h2>
           <p style={{ maxWidth: 760, margin: "0 auto 24px", fontSize: "clamp(16px, 1.8vw, 19px)", lineHeight: 1.5, color: "#3a4a6b" }}>
-            Pick a day and time below. Luka will call you for about 10 minutes, look at your glass sizes and give you a clear price.
+            Pick a day and time below. Our team will call you for about 15 minutes, look at your glass sizes and give you a clear price.
             If smart film isn&apos;t a good fit for your home, he&apos;ll tell you honestly.
           </p>
           <div style={{ background: "#fff", borderRadius: 16, boxShadow: "0 20px 50px rgba(15,35,80,0.12)", overflow: "hidden" }}>

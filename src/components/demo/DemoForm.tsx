@@ -198,7 +198,7 @@ export function DemoForm() {
         <CheckCircle2 size={40} className="mx-auto text-accent-strong" />
         <h3 className="mt-6 font-display text-3xl text-foreground">Your call is booked.</h3>
         <p className="mx-auto mt-4 max-w-sm text-muted">
-          Luka will call you within 24 hours{bestTime ? ` (${bestTime.toLowerCase()})` : ""}. To get your exact price on the call, have this ready:
+          Our team will call you within 24 hours{bestTime ? ` (${bestTime.toLowerCase()})` : ""}. To get your exact price on the call, have this ready:
         </p>
         <ol className="mx-auto mt-6 max-w-sm space-y-3 text-left text-sm text-muted">
           <li><strong className="text-foreground">1. Measure just the glass</strong>, not the frame: width × height, in inches.</li>
