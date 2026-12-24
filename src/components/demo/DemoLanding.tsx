@@ -125,7 +125,6 @@ export function DemoLanding({ form }: { form: ReactNode }) {
               </p>
               {form}
             </div>
-            <span style={{ fontSize: 14, color: "#c8d3e6" }}>5.0 on Google · No obligation · 2-year warranty</span>
           </div>
         </section>
 
