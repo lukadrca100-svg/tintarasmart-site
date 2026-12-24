@@ -58,8 +58,42 @@ export async function POST(request: Request) {
 
   console.log("Website lead:", title, text.replace(/\n/g, " | "));
   await notifyLead(title, text, phoneDigits, attachments);
+  await sendToGhl({
+    name,
+    firstName: name.split(/\s+/)[0],
+    lastName: name.split(/\s+/).slice(1).join(" "),
+    phone: `+1${phoneDigits}`,
+    email,
+    city: get("city"),
+    propertyType,
+    glass: get("glass"),
+    windowCount: get("windowCount"),
+    owner: get("owner"),
+    timeline: get("timeline"),
+    priceOk: get("priceOk"),
+    bestTime: get("bestTime"),
+    smsConsent: get("smsConsent") ? "yes" : "no",
+    source: isDemo ? "landing page" : "website quote form",
+  });
 
   return NextResponse.json({ ok: true });
+}
+
+/** Pushes the lead into GoHighLevel (inbound webhook trigger of the "New Website Lead" workflow). */
+const GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/MKCDTW1bkV9ThamdMqw6/webhook-trigger/p0O0aXRwDEsPs8XZNZYp";
+
+async function sendToGhl(payload: Record<string, string>) {
+  if (!GHL_WEBHOOK_URL.startsWith("https://")) return;
+  try {
+    const res = await fetch(GHL_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) console.error("GHL webhook failed:", res.status);
+  } catch (err) {
+    console.error("GHL webhook error:", err);
+  }
 }
 
 function formatWindows(raw: string, zones: number): string {
