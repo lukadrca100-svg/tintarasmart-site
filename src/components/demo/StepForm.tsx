@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Phone } from "lucide-react";
 import { business } from "@/lib/constants";
 import { isValidEmail, normalizePhone } from "@/lib/validate";
@@ -51,6 +51,38 @@ const questions: Question[] = [
 const CONTACT_STEPS = 3; // name, email, phone
 const TOTAL = questions.length + CONTACT_STEPS;
 const BOOKING_URL = "https://api.leadconnectorhq.com/widget/bookings/tintara-price-call";
+const TINTARA_PIXEL = "28754151277597469";
+
+function watchBooking(frame: HTMLIFrameElement) {
+  const origin = new URL(BOOKING_URL).origin;
+  const sent = new Set<string>();
+  function onMessage({ source, origin: sender, data }: MessageEvent) {
+    if (!source || source !== frame.contentWindow || sender !== origin) return;
+    if (!Array.isArray(data) || data[0] !== "msgsndr-booking-complete") return;
+    if (typeof window.fbq !== "function") return;
+
+    // Never forward the widget payload or contact details to Meta.
+    const booking = data[1];
+    const id = booking?.appointmentId ?? booking?.appointmentUuid ?? booking?.id;
+    const key = typeof id === "string" && /^[a-zA-Z0-9_-]{6,128}$/.test(id)
+      ? "tintara:schedule:" + id : null;
+    // Some widgets omit an ID. Count at most one such completion per frame.
+    if (sent.has("anonymous") || (key ? sent.has(key) : sent.size > 0)) return;
+    try {
+      if (key && sessionStorage.getItem(key)) return;
+    } catch { /* Storage may be disabled. */ }
+
+    try {
+      window.fbq("trackSingle", TINTARA_PIXEL, "Schedule", { content_name: "Smart Film Price Call" });
+    } catch { return; }
+    sent.add(key ?? "anonymous");
+    try {
+      if (key) sessionStorage.setItem(key, "1");
+    } catch { /* In-memory guard still applies. */ }
+  }
+  window.addEventListener("message", onMessage);
+  return () => window.removeEventListener("message", onMessage);
+}
 
 const empty: Answers = { propertyType: "", glass: [], windowCount: "", owner: "", timeline: "", priceOk: "" };
 
@@ -76,6 +108,10 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
   const [smsOk, setSmsOk] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const calendar = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    if (status === "success" && calendar.current) return watchBooking(calendar.current);
+  }, [status]);
 
   const q = questions[step];
   const answered = q ? (q.multi ? a.glass.length > 0 : Boolean(a[q.key])) : true;
@@ -141,8 +177,10 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
       fd.append("smsConsent", smsOk ? "Yes" : "No");
       const res = await fetch("/api/quote", { method: "POST", body: fd });
       if (!res.ok) throw new Error("failed");
-      window.fbq?.("track", "Lead", { content_name: "Call booked" });
       setStatus("success");
+      try {
+        window.fbq?.("track", "Lead", { content_name: "Price call requested" });
+      } catch { /* Tracking must never prevent booking. */ }
     } catch {
       setStatus("error");
     }
@@ -201,6 +239,7 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
           </p>
           <div style={{ background: "#fff", borderRadius: 16, boxShadow: "0 20px 50px rgba(15,35,80,0.12)", overflow: "hidden" }}>
             <iframe
+              ref={calendar}
               src={`${BOOKING_URL}?${qs.toString()}`}
               title="Book your free price call"
               style={{ width: "100%", height: 760, border: "none", display: "block" }}
