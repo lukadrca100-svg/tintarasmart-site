@@ -117,7 +117,7 @@ export function DemoLanding({ form }: { form: ReactNode }) {
             </p>
             <div id="start" style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 14, scrollMarginTop: 90 }}>
               <p style={{ margin: 0, fontSize: 17, lineHeight: 1.45, color: "#fff", fontWeight: 600 }}>
-                <span style={{ textDecoration: "underline" }}>Next step</span>: Answer 7 quick questions to get your price.
+                <span style={{ textDecoration: "underline" }}>Next step</span>: Answer 6 quick questions to get your price.
               </p>
               {form}
             </div>
@@ -205,7 +205,7 @@ export function DemoLanding({ form }: { form: ReactNode }) {
         <section style={{ padding: "0 24px 96px" }}>
           <div style={{ maxWidth: 820, margin: "0 auto", background: NAVY, borderRadius: 28, padding: "48px clamp(20px, 4vw, 48px)", display: "flex", flexDirection: "column", alignItems: "center", gap: 18, textAlign: "center" }}>
             <h2 style={{ ...heading, fontSize: "clamp(30px, 4vw, 48px)", color: "#fff" }}>Ready to see your price?</h2>
-            <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "#c8d3e6" }}>7 quick questions, then a free 10 minute call. From $43/sq ft, installed.</p>
+            <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "#c8d3e6" }}>6 quick questions, then a free 10 minute call. From $43/sq ft, installed.</p>
             <a href="#start" style={{ ...btnBlue, background: "#fff", color: NAVY }}>Answer the questions</a>
           </div>
         </section>

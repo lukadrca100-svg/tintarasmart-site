@@ -19,7 +19,6 @@ type Answers = {
   owner: string;
   timeline: string;
   priceOk: string;
-  bestTime: string;
 };
 
 type Question = {
@@ -47,12 +46,12 @@ const questions: Question[] = [
     title: "Smart film starts at $43/sq ft, installed. Does that work for you?",
     options: ["Yes, that works", "I need to think about it", "No, that is too much"],
   },
-  { key: "bestTime", title: "Best time for a quick call?", options: ["Morning", "Afternoon", "Evening", "Saturday"] },
 ];
 
 const TOTAL = questions.length + 1;
+const BOOKING_URL = "https://api.leadconnectorhq.com/widget/bookings/tintara-price-call";
 
-const empty: Answers = { propertyType: "", glass: [], windowCount: "", owner: "", timeline: "", priceOk: "", bestTime: "" };
+const empty: Answers = { propertyType: "", glass: [], windowCount: "", owner: "", timeline: "", priceOk: "" };
 
 /** Sends one event to Meta and Clarity, so we can see where people drop off. */
 function track(name: string, data: Record<string, string | number> = {}) {
@@ -131,7 +130,6 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
       fd.append("owner", a.owner);
       fd.append("timeline", a.timeline);
       fd.append("priceOk", a.priceOk);
-      fd.append("bestTime", a.bestTime);
       fd.append("smsConsent", smsOk ? "Yes" : "No");
       const res = await fetch("/api/quote", { method: "POST", body: fd });
       if (!res.ok) throw new Error("failed");
@@ -154,20 +152,27 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
   };
 
   if (status === "success") {
+    const parts = name.trim().split(/\s+/);
+    const qs = new URLSearchParams({
+      first_name: parts[0] ?? "",
+      last_name: parts.slice(1).join(" "),
+      email,
+      phone: `+1${normalizePhone(phone)}`,
+    });
     return (
-      <div style={{ ...card, padding: "32px 24px", textAlign: "center" }}>
-        <CheckCircle2 size={40} color={blue} style={{ margin: "0 auto" }} />
-        <h3 style={{ fontSize: 26, fontWeight: 800, margin: "16px 0 8px" }}>Your call is booked.</h3>
-        <p style={{ margin: "0 0 16px", fontSize: 15, lineHeight: 1.5, color: "#3a4a6b" }}>
-          Luka will call you within 24 hours{a.bestTime ? ` (${a.bestTime.toLowerCase()})` : ""}. To get your exact price on the call, have this ready:
+      <div style={{ ...card, padding: "24px 16px 8px", textAlign: "center" }}>
+        <CheckCircle2 size={36} color={blue} style={{ margin: "0 auto" }} />
+        <h3 style={{ fontSize: 24, fontWeight: 800, margin: "12px 0 6px" }}>Last step: pick a time for your call.</h3>
+        <p style={{ margin: "0 0 12px", fontSize: 15, lineHeight: 1.5, color: "#3a4a6b" }}>
+          Choose a day and time below. Luka will call you then with your exact price. Have rough glass sizes or a photo ready.
         </p>
-        <ol style={{ margin: "0 auto", padding: 0, listStyle: "none", maxWidth: 360, textAlign: "left", fontSize: 15, lineHeight: 1.6 }}>
-          <li><strong>1. Measure just the glass</strong>, width × height in inches.</li>
-          <li><strong>2. Count</strong> how many windows or doors.</li>
-          <li><strong>3. Text 1 or 2 photos</strong> to {business.phone}.</li>
-        </ol>
-        <a href={business.phoneHref} style={{ display: "inline-flex", gap: 8, alignItems: "center", marginTop: 20, color: blue, fontWeight: 600, textDecoration: "none" }}>
-          <Phone size={16} /> {business.phone}
+        <iframe
+          src={`${BOOKING_URL}?${qs.toString()}`}
+          title="Book your free price call"
+          style={{ width: "100%", height: 820, border: "none", borderRadius: 12 }}
+        />
+        <a href={business.phoneHref} style={{ display: "inline-flex", gap: 8, alignItems: "center", margin: "12px 0", color: blue, fontWeight: 600, textDecoration: "none" }}>
+          <Phone size={16} /> Prefer to call? {business.phone}
         </a>
       </div>
     );
