@@ -57,7 +57,8 @@ export async function POST(request: Request) {
   const text = lines.join("\n");
 
   console.log("Website lead:", title, text.replace(/\n/g, " | "));
-  await notifyLead(title, text, phoneDigits, attachments);
+  // Landing page leads go to GoHighLevel only; Luka is notified there when the call is booked.
+  if (!isDemo) await notifyLead(title, text, phoneDigits, attachments);
   await sendToGhl({
     name,
     firstName: name.split(/\s+/)[0],
@@ -74,6 +75,7 @@ export async function POST(request: Request) {
     bestTime: get("bestTime"),
     smsConsent: get("smsConsent") ? "yes" : "no",
     source: isDemo ? "landing page" : "website quote form",
+    answers: text,
   });
 
   return NextResponse.json({ ok: true });

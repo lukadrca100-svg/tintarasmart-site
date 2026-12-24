@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { business } from "@/lib/constants";
 import { isValidEmail, normalizePhone } from "@/lib/validate";
 
@@ -48,7 +48,8 @@ const questions: Question[] = [
   },
 ];
 
-const TOTAL = questions.length + 1;
+const CONTACT_STEPS = 3; // name, email, phone
+const TOTAL = questions.length + CONTACT_STEPS;
 const BOOKING_URL = "https://api.leadconnectorhq.com/widget/bookings/tintara-price-call";
 
 const empty: Answers = { propertyType: "", glass: [], windowCount: "", owner: "", timeline: "", priceOk: "" };
@@ -71,7 +72,7 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [city, setCity] = useState("");
+  const [cstep, setCstep] = useState(0);
   const [smsOk, setSmsOk] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -106,15 +107,23 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
     setTimeout(() => next(updated), 180);
   };
 
+  const fieldError = (i: number): string => {
+    if (i === 0 && !name.trim()) return "Please enter your name.";
+    if (i === 1 && !isValidEmail(email)) return "Enter a valid email.";
+    if (i === 2 && !normalizePhone(phone)) return "Enter a 10-digit phone number.";
+    return "";
+  };
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const errs: Record<string, string> = {};
-    if (!name.trim()) errs.name = "Please enter your name.";
-    if (!normalizePhone(phone)) errs.phone = "Enter a 10-digit phone number.";
-    if (!isValidEmail(email)) errs.email = "Enter a valid email.";
-    if (!city.trim()) errs.city = "Please enter your city.";
-    setErrors(errs);
-    if (Object.keys(errs).length) return;
+    const err = fieldError(cstep);
+    setErrors(err ? { [cstep]: err } : {});
+    if (err) return;
+    if (cstep < CONTACT_STEPS - 1) {
+      track("FormStep", { step: questions.length + cstep + 1, question: ["name", "email", "phone"][cstep] });
+      setCstep((c) => c + 1);
+      return;
+    }
 
     setStatus("submitting");
     try {
@@ -123,7 +132,6 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
       fd.append("name", name);
       fd.append("phone", phone);
       fd.append("email", email);
-      fd.append("city", city);
       fd.append("propertyType", a.propertyType === "My business" ? "commercial" : "residential");
       fd.append("glass", a.glass.join(", "));
       fd.append("windowCount", a.windowCount);
@@ -160,20 +168,51 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
       phone: `+1${normalizePhone(phone)}`,
     });
     return (
-      <div style={{ ...card, padding: "24px 16px 8px", textAlign: "center" }}>
-        <CheckCircle2 size={36} color={blue} style={{ margin: "0 auto" }} />
-        <h3 style={{ fontSize: 24, fontWeight: 800, margin: "12px 0 6px" }}>Last step: pick a time for your call.</h3>
-        <p style={{ margin: "0 0 12px", fontSize: 15, lineHeight: 1.5, color: "#3a4a6b" }}>
-          Choose a day and time below. Luka will call you then with your exact price. Have rough glass sizes or a photo ready.
-        </p>
-        <iframe
-          src={`${BOOKING_URL}?${qs.toString()}`}
-          title="Book your free price call"
-          style={{ width: "100%", height: 820, border: "none", borderRadius: 12 }}
-        />
-        <a href={business.phoneHref} style={{ display: "inline-flex", gap: 8, alignItems: "center", margin: "12px 0", color: blue, fontWeight: 600, textDecoration: "none" }}>
-          <Phone size={16} /> Prefer to call? {business.phone}
-        </a>
+      <div
+        role="dialog"
+        aria-label="Book your free price call"
+        style={{ position: "fixed", inset: 0, zIndex: 50, overflowY: "auto", background: "#f4f7fc", color: navy, textAlign: "center" }}
+      >
+        <div style={{ maxWidth: 1040, margin: "0 auto", padding: "24px 16px 48px" }}>
+          <div style={{ height: 34, borderRadius: 999, background: "#e3e9f4", overflow: "hidden", margin: "0 auto 24px", maxWidth: 900 }}>
+            <div
+              style={{
+                width: "90%",
+                height: "100%",
+                borderRadius: 999,
+                background: `repeating-linear-gradient(45deg, ${blue}, ${blue} 14px, #4f86f7 14px, #4f86f7 28px)`,
+                color: "#fff",
+                fontSize: 14,
+                fontWeight: 600,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              Almost done...
+            </div>
+          </div>
+          <h2 style={{ fontSize: "clamp(28px, 4.6vw, 48px)", fontWeight: 800, lineHeight: 1.12, letterSpacing: "-0.03em", margin: "0 0 14px" }}>
+            <span style={{ textDecoration: "underline" }}>LAST STEP:</span> Book your free call to get your exact price
+          </h2>
+          <p style={{ maxWidth: 760, margin: "0 auto 24px", fontSize: "clamp(16px, 1.8vw, 19px)", lineHeight: 1.5, color: "#3a4a6b" }}>
+            Pick a day and time below. Luka will call you for about 10 minutes, look at your glass sizes and give you a clear price.
+            If smart film isn&apos;t a good fit for your home, he&apos;ll tell you honestly.
+          </p>
+          <div style={{ background: "#fff", borderRadius: 16, boxShadow: "0 20px 50px rgba(15,35,80,0.12)", overflow: "hidden" }}>
+            <iframe
+              src={`${BOOKING_URL}?${qs.toString()}`}
+              title="Book your free price call"
+              style={{ width: "100%", height: 760, border: "none", display: "block" }}
+            />
+          </div>
+          <p style={{ margin: "18px 0 0", fontSize: 15, color: "#3a4a6b" }}>
+            Have ready: width and height of each glass, how many windows or doors, and 1 or 2 photos.
+          </p>
+          <a href={business.phoneHref} style={{ display: "inline-flex", gap: 8, alignItems: "center", marginTop: 12, color: blue, fontWeight: 600, textDecoration: "none" }}>
+            <Phone size={16} /> Prefer to call now? {business.phone}
+          </a>
+        </div>
       </div>
     );
   }
@@ -202,7 +241,8 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
     );
   }
 
-  const progress = Math.round(((step + 1) / TOTAL) * 100);
+  const shown = (q ? step : questions.length + cstep) + 1;
+  const progress = Math.round((shown / TOTAL) * 100);
 
   return (
     <div style={card}>
@@ -211,7 +251,7 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
       </div>
       <div style={{ padding: "22px 22px 8px" }}>
         <div style={{ fontSize: 13, fontWeight: 600, color: "#6b7a99", marginBottom: 8 }}>
-          Step {step + 1} of {TOTAL}
+          Step {shown} of {TOTAL}
         </div>
 
         {q ? (
@@ -261,35 +301,37 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
           </>
         ) : (
           <form id="step-contact" noValidate onSubmit={submit}>
-            <h3 style={{ fontSize: 21, fontWeight: 800, lineHeight: 1.25, margin: 0 }}>Where should we send your price?</h3>
-            <p style={{ margin: "6px 0 0", fontSize: 14, color: "#6b7a99" }}>Luka will call you for a free 10 minute price call.</p>
-            {[
-              { id: "name", label: "Name", value: name, set: setName, type: "text", auto: "name", ph: "Jane Smith" },
-              { id: "phone", label: "Phone", value: phone, set: setPhone, type: "tel", auto: "tel", ph: "(708) 555-1234" },
-              { id: "email", label: "Email", value: email, set: setEmail, type: "email", auto: "email", ph: "jane@gmail.com" },
-              { id: "city", label: "City", value: city, set: setCity, type: "text", auto: "address-level2", ph: "Your city" },
-            ].map((f) => (
-              <label key={f.id} style={{ display: "block", marginTop: 14 }}>
-                <span style={{ display: "block", fontSize: 13, fontWeight: 600, marginBottom: 6 }}>{f.label}</span>
-                <input
-                  type={f.type}
-                  autoComplete={f.auto}
-                  value={f.value}
-                  placeholder={f.ph}
-                  onChange={(e) => f.set(e.target.value)}
-                  style={{
-                    width: "100%",
-                    padding: "13px 14px",
-                    borderRadius: 10,
-                    border: `2px solid ${errors[f.id] ? "#dc2626" : "#dbe3f0"}`,
-                    fontSize: 16,
-                    color: navy,
-                    background: "#fff",
-                  }}
-                />
-                {errors[f.id] && <span style={{ display: "block", color: "#dc2626", fontSize: 13, marginTop: 4 }}>{errors[f.id]}</span>}
-              </label>
-            ))}
+            {(() => {
+              const f = [
+                { label: "Your name", value: name, set: setName, type: "text", auto: "name", ph: "Full name" },
+                { label: "Email", value: email, set: setEmail, type: "email", auto: "email", ph: "you@email.com" },
+                { label: "Phone", value: phone, set: setPhone, type: "tel", auto: "tel", ph: "(708) 555-1234" },
+              ][cstep];
+              return (
+                <label key={cstep} style={{ display: "block" }}>
+                  <span style={{ display: "block", fontSize: 21, fontWeight: 800, lineHeight: 1.25, marginBottom: 14 }}>{f.label}</span>
+                  <input
+                    autoFocus
+                    type={f.type}
+                    autoComplete={f.auto}
+                    value={f.value}
+                    placeholder={f.ph}
+                    onChange={(e) => f.set(e.target.value)}
+                    style={{
+                      width: "100%",
+                      padding: "14px 14px",
+                      borderRadius: 10,
+                      border: `2px solid ${errors[cstep] ? "#dc2626" : "#dbe3f0"}`,
+                      fontSize: 17,
+                      color: navy,
+                      background: "#fff",
+                    }}
+                  />
+                  {errors[cstep] && <span style={{ display: "block", color: "#dc2626", fontSize: 13, marginTop: 4 }}>{errors[cstep]}</span>}
+                </label>
+              );
+            })()}
+            {cstep === CONTACT_STEPS - 1 && (
             <label style={{ display: "flex", gap: 10, alignItems: "flex-start", marginTop: 16, fontSize: 12.5, lineHeight: 1.45, color: "#3a4a6b", cursor: "pointer" }}>
               <input
                 type="checkbox"
@@ -302,6 +344,7 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
                 <a href="/privacy-policy" target="_blank" rel="noopener" style={{ color: blue }}>Privacy Policy</a>.
               </span>
             </label>
+            )}
             {status === "error" && (
               <p style={{ color: "#dc2626", fontSize: 14, marginTop: 12 }}>Something went wrong. Please call or text {business.phone}.</p>
             )}
@@ -312,7 +355,7 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 16, background: blue }}>
         <button
           type="button"
-          onClick={() => setStep((s) => Math.max(0, s - 1))}
+          onClick={() => (!q && cstep > 0 ? setCstep((c) => c - 1) : setStep((s) => Math.max(0, s - 1)))}
           disabled={step === 0}
           style={{ background: "none", border: "none", color: "#fff", opacity: step === 0 ? 0.4 : 1, fontWeight: 700, fontSize: 15, padding: "16px 20px", cursor: step === 0 ? "default" : "pointer" }}
         >
@@ -333,7 +376,7 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
             form="step-contact"
             style={{ background: "#fff", border: "none", color: navy, fontWeight: 800, fontSize: 15, padding: "11px 18px", margin: "6px 10px", borderRadius: 999, cursor: "pointer" }}
           >
-            {status === "submitting" ? "Sending..." : "Book my free call →"}
+            {cstep < CONTACT_STEPS - 1 ? "NEXT →" : status === "submitting" ? "Sending..." : "SUBMIT →"}
           </button>
         )}
       </div>
