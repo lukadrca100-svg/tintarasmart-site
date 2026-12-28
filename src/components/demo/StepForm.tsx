@@ -106,6 +106,7 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
   const [email, setEmail] = useState("");
   const [cstep, setCstep] = useState(0);
   const [smsOk, setSmsOk] = useState(false);
+  const [mktOk, setMktOk] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const calendar = useRef<HTMLIFrameElement>(null);
@@ -175,6 +176,7 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
       fd.append("timeline", a.timeline);
       fd.append("priceOk", a.priceOk);
       fd.append("smsConsent", smsOk ? "Yes" : "No");
+      fd.append("smsMarketingConsent", mktOk ? "Yes" : "No");
       const res = await fetch("/api/quote", { method: "POST", body: fd });
       if (!res.ok) throw new Error("failed");
       setStatus("success");
@@ -349,6 +351,10 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
               return (
                 <label key={cstep} style={{ display: "block" }}>
                   <span style={{ display: "block", fontSize: 21, fontWeight: 800, lineHeight: 1.25, marginBottom: 14 }}>{f.label}</span>
+                  <div style={{ position: "relative" }}>
+                  {f.type === "tel" && (
+                    <span style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", fontSize: 17, color: navy, fontWeight: 600, pointerEvents: "none" }}>🇺🇸 +1</span>
+                  )}
                   <input
                     autoFocus
                     type={f.type}
@@ -358,7 +364,7 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
                     onChange={(e) => f.set(e.target.value)}
                     style={{
                       width: "100%",
-                      padding: "14px 14px",
+                      padding: f.type === "tel" ? "14px 14px 14px 76px" : "14px 14px",
                       borderRadius: 10,
                       border: `2px solid ${errors[cstep] ? "#dc2626" : "#dbe3f0"}`,
                       fontSize: 17,
@@ -366,6 +372,7 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
                       background: "#fff",
                     }}
                   />
+                  </div>
                   {errors[cstep] && <span style={{ display: "block", color: "#dc2626", fontSize: 13, marginTop: 4 }}>{errors[cstep]}</span>}
                 </label>
               );
@@ -380,11 +387,22 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
                 style={{ marginTop: 2, width: 18, height: 18, flex: "none", accentColor: blue }}
               />
               <span>
-                I agree to receive appointment confirmations, reminders and updates about my request from Tintara Smart LLC by text message. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not required to buy.
+                By checking this box, I consent to receive non-marketing text messages from Tintara Smart LLC about my request, such as appointment confirmations and reminders. Message frequency varies. Msg &amp; data rates may apply. Text HELP for assistance, reply STOP to opt out.
+              </span>
+            </label>
+            <label style={{ display: "flex", gap: 10, alignItems: "flex-start", marginTop: 10, fontSize: 12.5, lineHeight: 1.45, color: "#3a4a6b", cursor: "pointer" }}>
+              <input
+                type="checkbox"
+                checked={mktOk}
+                onChange={(e) => setMktOk(e.target.checked)}
+                style={{ marginTop: 2, width: 18, height: 18, flex: "none", accentColor: blue }}
+              />
+              <span>
+                By checking this box, I consent to receive marketing and promotional text messages from Tintara Smart LLC, such as special offers and install availability, at the phone number provided. Frequency may vary. Msg &amp; data rates may apply. Text HELP for assistance, reply STOP to opt out.
               </span>
             </label>
             <p style={{ marginTop: 8, fontSize: 12, color: "#3a4a6b" }}>
-              See our{" "}
+              Consent is not a condition of purchase. See our{" "}
               <a href="/privacy-policy" target="_blank" rel="noopener" style={{ color: blue }}>Privacy Policy</a>{" "}and{" "}
               <a href="/terms" target="_blank" rel="noopener" style={{ color: blue }}>Terms</a>.
             </p>

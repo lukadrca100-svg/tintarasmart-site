@@ -46,7 +46,8 @@ export async function POST(request: Request) {
     get("timeline") && `Kada: ${get("timeline")}`,
     get("priceOk") && `Cijena $43/sq ft ok: ${get("priceOk")}`,
     get("bestTime") && `Najbolje vrijeme za poziv: ${get("bestTime")}`,
-    get("smsConsent") && `SMS pristanak: ${get("smsConsent")}`,
+    get("smsConsent") && `SMS pristanak (podsjetnici): ${get("smsConsent")}`,
+    get("smsMarketingConsent") && `SMS pristanak (ponude): ${get("smsMarketingConsent")}`,
     get("message") && `Poruka: ${get("message")}`,
     windowsText && `\nMjere stakla:\n${windowsText}`,
     attachments.length > 0 && `\nSlike: ${attachments.length} (u prilogu)`,
@@ -74,6 +75,7 @@ export async function POST(request: Request) {
     priceOk: get("priceOk"),
     bestTime: get("bestTime"),
     smsConsent: get("smsConsent") === "Yes" ? "yes" : "no",
+    smsMarketingConsent: get("smsMarketingConsent") === "Yes" ? "yes" : "no",
     source: isDemo ? "landing page" : "website quote form",
     answers: text,
   });
