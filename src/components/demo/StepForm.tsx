@@ -371,6 +371,7 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
               );
             })()}
             {cstep === CONTACT_STEPS - 1 && (
+            <>
             <label style={{ display: "flex", gap: 10, alignItems: "flex-start", marginTop: 16, fontSize: 12.5, lineHeight: 1.45, color: "#3a4a6b", cursor: "pointer" }}>
               <input
                 type="checkbox"
@@ -379,10 +380,15 @@ export function StepForm({ startAtContact = false }: { startAtContact?: boolean 
                 style={{ marginTop: 2, width: 18, height: 18, flex: "none", accentColor: blue }}
               />
               <span>
-                I agree to receive text messages from Tintara Smart LLC, including transactional messages about my request (booking links, appointment reminders, project updates) and occasional promotional offers. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not required to buy. See our{" "}
-                <a href="/privacy-policy" target="_blank" rel="noopener" style={{ color: blue }}>Privacy Policy</a>.
+                I agree to receive appointment confirmations, reminders and updates about my request from Tintara Smart LLC by text message. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not required to buy.
               </span>
             </label>
+            <p style={{ marginTop: 8, fontSize: 12, color: "#3a4a6b" }}>
+              See our{" "}
+              <a href="/privacy-policy" target="_blank" rel="noopener" style={{ color: blue }}>Privacy Policy</a>{" "}and{" "}
+              <a href="/terms" target="_blank" rel="noopener" style={{ color: blue }}>Terms</a>.
+            </p>
+            </>
             )}
             {status === "error" && (
               <p style={{ color: "#dc2626", fontSize: 14, marginTop: 12 }}>Something went wrong. Please call or text {business.phone}.</p>

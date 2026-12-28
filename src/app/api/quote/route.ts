@@ -73,7 +73,7 @@ export async function POST(request: Request) {
     timeline: get("timeline"),
     priceOk: get("priceOk"),
     bestTime: get("bestTime"),
-    smsConsent: get("smsConsent") ? "yes" : "no",
+    smsConsent: get("smsConsent") === "Yes" ? "yes" : "no",
     source: isDemo ? "landing page" : "website quote form",
     answers: text,
   });
